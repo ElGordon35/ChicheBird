@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Chiche Bird</string>
+    <string name="title_activity_main">Chiche Bird</string>
+    <string name="package_name">com.tuname.chichebird</string>
+    <string name="custom_url_scheme">com.tuname.chichebird</string>
+</resources>
