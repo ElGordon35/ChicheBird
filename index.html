@@ -2,432 +2,561 @@
 <html lang="es">
 <head>
   <link rel="manifest" href="manifest.json">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Chiche Bird</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Chiche Bird</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chiche Bird">
+  <meta name="theme-color" content="#5BC8F5">
+  <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap');
  
-  :root {
-    --sky: #5BC8F5;
-    --btn-play: #FFD700;
-    --btn-play-shadow: #B8860B;
-    --btn-skins: #ffe066;
-    --btn-skins-shadow: #c8a000;
-    --text-dark: #1a3a4a;
-  }
+:root {
+  --sky: #5BC8F5;
+  --btn-play: #FFD700;
+  --btn-play-shadow: #B8860B;
+  --btn-skins: #ffe066;
+  --btn-skins-shadow: #c8a000;
+  --text-dark: #1a3a4a;
+}
  
-  * {
-    margin: 0; padding: 0; box-sizing: border-box;
-    touch-action: none;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none; user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
  
-  /* Scroll habilitado solo en modales con scroll */
-  .patch-box, .patch-box *,
-  .skin-scroll-zone, .skin-scroll-zone * {
-    touch-action: pan-y !important;
-    -webkit-overflow-scrolling: touch;
-  }
+/* Permitir scroll en zonas específicas */
+.patch-box, .patch-box *,
+.skin-grid-scroll, .skin-grid-scroll * {
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
  
-  body {
-    background: var(--sky);
-    font-family: 'Nunito', sans-serif;
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh; overflow: hidden;
-  }
+body {
+  background: var(--sky);
+  font-family: 'Nunito', sans-serif;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 100vh; overflow: hidden;
+}
  
-  /* ===================== MENU ===================== */
-  #menu {
-    position: fixed; inset: 0;
-    background: linear-gradient(180deg, #87CEEB 0%, #5BC8F5 40%, #A8E4F8 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 100; overflow: hidden;
-  }
+/* ===================== MENU ===================== */
+#menu {
+  position: fixed; inset: 0;
+  background: linear-gradient(180deg, #87CEEB 0%, #5BC8F5 40%, #A8E4F8 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 100; overflow: hidden;
+}
  
-  .cloud { position: absolute; background: white; border-radius: 50px; opacity: 0.85; }
-  .cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
-  .c1 { width: 120px; height: 38px; top: 10%; left: -5%; animation: driftCloud 20s linear infinite; }
-  .c1::before { width: 55px; height: 55px; top: -28px; left: 18px; }
-  .c1::after  { width: 38px; height: 38px; top: -18px; left: 52px; }
-  .c2 { width: 90px;  height: 30px; top: 22%; left: 60%; animation: driftCloud 28s linear infinite 5s; }
-  .c2::before { width: 42px; height: 42px; top: -22px; left: 12px; }
-  .c2::after  { width: 28px; height: 28px; top: -14px; left: 40px; }
-  .c3 { width: 140px; height: 44px; top: 55%; left: -10%; animation: driftCloud 24s linear infinite 10s; }
-  .c3::before { width: 60px; height: 60px; top: -32px; left: 20px; }
-  .c3::after  { width: 44px; height: 44px; top: -22px; left: 62px; }
-  @keyframes driftCloud { 0% { transform: translateX(0); } 100% { transform: translateX(110vw); } }
+.cloud { position: absolute; background: white; border-radius: 50px; opacity: 0.85; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+.c1 { width: 120px; height: 38px; top: 10%; left: -5%; animation: driftCloud 20s linear infinite; }
+.c1::before { width: 55px; height: 55px; top: -28px; left: 18px; }
+.c1::after  { width: 38px; height: 38px; top: -18px; left: 52px; }
+.c2 { width: 90px; height: 30px; top: 22%; left: 60%; animation: driftCloud 28s linear infinite 5s; }
+.c2::before { width: 42px; height: 42px; top: -22px; left: 12px; }
+.c2::after  { width: 28px; height: 28px; top: -14px; left: 40px; }
+.c3 { width: 140px; height: 44px; top: 55%; left: -10%; animation: driftCloud 24s linear infinite 10s; }
+.c3::before { width: 60px; height: 60px; top: -32px; left: 20px; }
+.c3::after  { width: 44px; height: 44px; top: -22px; left: 62px; }
+@keyframes driftCloud { 0% { transform: translateX(0); } 100% { transform: translateX(110vw); } }
  
-  .menu-title {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(22px, 7vw, 36px);
-    color: #fff;
-    text-shadow: 3px 3px 0 #2a7faa, 5px 5px 0 rgba(0,0,0,0.15);
-    margin-bottom: 10px; letter-spacing: 2px; text-align: center;
-  }
+.menu-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(22px, 7vw, 36px);
+  color: #fff;
+  text-shadow: 3px 3px 0 #2a7faa, 5px 5px 0 rgba(0,0,0,0.15);
+  margin-bottom: 10px; letter-spacing: 2px; text-align: center;
+}
  
-  .bird-mascot {
-    width: 90px; height: 90px; margin: 10px auto 18px;
-    animation: bobMascot 1.4s ease-in-out infinite;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
-  }
-  @keyframes bobMascot {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50%       { transform: translateY(-12px) rotate(4deg); }
-  }
+.bird-mascot {
+  width: 90px; height: 90px; margin: 10px auto 14px;
+  animation: bobMascot 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
+  border-radius: 50%;
+}
+@keyframes bobMascot {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%       { transform: translateY(-12px) rotate(4deg); }
+}
  
-  .btn-play {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(14px, 4vw, 18px);
-    background: var(--btn-play); color: var(--text-dark);
-    border: none; border-radius: 14px; padding: 18px 48px;
-    cursor: pointer;
-    box-shadow: 0 6px 0 var(--btn-play-shadow), 0 10px 20px rgba(0,0,0,0.2);
-    transition: transform 0.08s, box-shadow 0.08s;
-    display: block; width: 220px; text-align: center;
-    margin-bottom: 12px; letter-spacing: 1px;
-  }
-  .btn-play:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-play-shadow); }
+.btn-play {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 4vw, 18px);
+  background: var(--btn-play); color: var(--text-dark);
+  border: none; border-radius: 14px; padding: 18px 48px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--btn-play-shadow), 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.08s, box-shadow 0.08s;
+  display: block; width: 220px; text-align: center;
+  margin-bottom: 10px; letter-spacing: 1px;
+}
+.btn-play:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--btn-play-shadow); }
  
-  /* SKINS button — ahora clickeable */
-  .btn-skins {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(9px, 3vw, 11px);
-    background: var(--btn-skins); color: #7a5800;
-    border: 2px solid #c8a000; border-radius: 14px; padding: 12px 28px;
-    cursor: pointer; box-shadow: 0 4px 0 var(--btn-skins-shadow);
-    display: block; width: 220px; text-align: center;
-    line-height: 1.7; margin-bottom: 12px;
-    transition: transform 0.08s, box-shadow 0.08s;
-  }
-  .btn-skins:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-skins-shadow); }
+.btn-skins {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(9px, 3vw, 11px);
+  background: var(--btn-skins); color: #7a5800;
+  border: 2px solid #c8a000; border-radius: 14px; padding: 11px 28px;
+  cursor: pointer; box-shadow: 0 4px 0 var(--btn-skins-shadow);
+  display: block; width: 220px; text-align: center;
+  margin-bottom: 8px;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn-skins:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-skins-shadow); }
  
-  /* Monedas counter en menú */
-  .coin-display {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,0.75);
-    border: 2px solid #F4C430;
-    border-radius: 20px; padding: 6px 18px;
-    margin-bottom: 6px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-  }
-  .coin-display .coin-icon {
-    width: 22px; height: 22px;
-    background: radial-gradient(circle at 35% 35%, #FFE66D, #F4C430, #c8860a);
-    border-radius: 50%;
-    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.15);
-    flex-shrink: 0;
-  }
-  .coin-display span {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 13px; color: #7a4800;
-  }
+/* Botón fondos */
+.btn-fondos {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(9px, 3vw, 11px);
+  background: #c0e8ff; color: #1a5f80;
+  border: 2px solid #5BC8F5; border-radius: 14px; padding: 11px 28px;
+  cursor: pointer; box-shadow: 0 4px 0 #2a7faa;
+  display: block; width: 220px; text-align: center;
+  margin-bottom: 10px;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn-fondos:active { transform: translateY(3px); box-shadow: 0 1px 0 #2a7faa; }
  
-  .btn-patch {
-    position: absolute; top: 14px; left: 14px;
-    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
-    background: rgba(255,255,255,0.88); color: #2a7faa;
-    border: 2px solid #2a7faa; border-radius: 8px; padding: 7px 12px;
-    cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-    transition: background 0.15s, transform 0.1s; z-index: 200;
-  }
-  .btn-patch:active { transform: scale(0.96); }
-  .btn-patch:hover  { background: #e8f6ff; }
+/* Monedas + mute row */
+.menu-bottom-row {
+  display: flex; align-items: center; gap: 10px;
+}
  
-  .btn-ig {
-    position: absolute; top: 14px; right: 14px;
-    background: rgba(255,255,255,0.88); border: 2px solid #C13584;
-    border-radius: 8px; padding: 6px 10px; cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-    transition: background 0.15s, transform 0.1s; z-index: 200;
-    display: flex; align-items: center; gap: 6px; text-decoration: none;
-  }
-  .btn-ig:active { transform: scale(0.96); }
-  .btn-ig:hover  { background: #fff0f8; }
-  .btn-ig svg { width: 20px; height: 20px; }
-  .btn-ig span { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; color: #C13584; }
+.coin-display {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.75);
+  border: 2px solid #F4C430;
+  border-radius: 20px; padding: 6px 16px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+.coin-display .coin-icon {
+  width: 20px; height: 20px;
+  background: radial-gradient(circle at 35% 35%, #FFE66D, #F4C430, #c8860a);
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.coin-display span {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px; color: #7a4800;
+}
  
-  /* ===================== SKINS SCREEN ===================== */
-  #skinsScreen {
-    display: none; position: fixed; inset: 0;
-    background: linear-gradient(180deg, #87CEEB 0%, #5BC8F5 40%, #A8E4F8 100%);
-    flex-direction: column; align-items: center; justify-content: center;
-    z-index: 110; overflow: hidden;
-  }
-  #skinsScreen.open { display: flex; }
+/* Botón mute */
+.btn-mute {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.88);
+  border: 2px solid #2a7faa; border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.1s, background 0.1s;
+  flex-shrink: 0;
+}
+.btn-mute:active { transform: scale(0.9); }
+.btn-mute.muted { background: #ffdddd; border-color: #c0392b; }
  
-  .skins-title {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(16px, 5vw, 24px);
-    color: #fff; text-shadow: 3px 3px 0 #2a7faa;
-    margin-bottom: 28px; text-align: center;
-  }
+.btn-patch {
+  position: absolute; top: 14px; left: 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 12px;
+  background: rgba(255,255,255,0.88); color: #2a7faa;
+  border: 2px solid #2a7faa; border-radius: 8px; padding: 7px 12px;
+  cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: background 0.15s, transform 0.1s; z-index: 200;
+}
+.btn-patch:active { transform: scale(0.96); }
+.btn-patch:hover { background: #e8f6ff; }
  
-  .skin-selector {
-    display: flex; align-items: center; gap: 18px;
-    margin-bottom: 20px;
-  }
+.btn-ig {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(255,255,255,0.88); border: 2px solid #C13584;
+  border-radius: 8px; padding: 6px 10px; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: background 0.15s, transform 0.1s; z-index: 200;
+  display: flex; align-items: center; gap: 6px; text-decoration: none;
+}
+.btn-ig:active { transform: scale(0.96); }
+.btn-ig svg { width: 20px; height: 20px; }
+.btn-ig span { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; color: #C13584; }
  
-  .skin-arrow {
-    font-size: 36px; color: #fff;
-    background: rgba(0,0,0,0.18); border: none;
-    border-radius: 50%; width: 52px; height: 52px;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transition: transform 0.1s, background 0.1s;
-    flex-shrink: 0;
-  }
-  .skin-arrow:active { transform: scale(0.9); background: rgba(0,0,0,0.3); }
+/* ===================== PANTALLA BASE SKINS/FONDOS ===================== */
+.full-screen {
+  position: fixed; inset: 0;
+  background: linear-gradient(180deg, #87CEEB 0%, #5BC8F5 40%, #A8E4F8 100%);
+  display: none; flex-direction: column; align-items: center;
+  z-index: 110; overflow: hidden;
+}
+.full-screen.open { display: flex; }
  
-  .skin-preview-wrap {
-    width: 130px; height: 130px; position: relative;
-    display: flex; align-items: center; justify-content: center;
-  }
+.screen-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 4.5vw, 22px);
+  color: #fff; text-shadow: 3px 3px 0 #2a7faa;
+  padding: 22px 0 16px; text-align: center; flex-shrink: 0;
+}
  
-  /* Glow ring around selected skin */
-  .skin-preview-wrap::before {
-    content: '';
-    position: absolute; inset: -6px;
-    border-radius: 50%;
-    background: conic-gradient(#FFD700, #FFF066, #FFD700, #FFA500, #FFD700);
-    animation: spinGlow 3s linear infinite;
-    z-index: 0;
-  }
-  @keyframes spinGlow { to { transform: rotate(360deg); } }
+.btn-back {
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
+  background: rgba(255,255,255,0.78); color: #2a7faa;
+  border: 2px solid #2a7faa; border-radius: 10px; padding: 10px 24px;
+  cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: background 0.15s, transform 0.1s; flex-shrink: 0;
+  margin-bottom: 20px;
+}
+.btn-back:active { transform: scale(0.96); }
  
-  .skin-preview-wrap::after {
-    content: '';
-    position: absolute; inset: -2px;
-    border-radius: 50%;
-    background: #5BC8F5;
-    z-index: 1;
-  }
+/* ===================== SKINS: PANTALLA DE CATEGORÍAS ===================== */
+#skinsScreen { justify-content: flex-start; }
  
-  #skinPreviewImg {
-    width: 118px; height: 118px;
-    border-radius: 50%;
-    object-fit: cover;
-    position: relative; z-index: 2;
-    background: #fff;
-  }
+.skin-categories {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 0 20px; width: 100%; max-width: 380px;
+  flex: 1; justify-content: center;
+}
  
-  /* Fallback canvas-drawn skin preview */
-  #skinPreviewCanvas {
-    width: 118px; height: 118px;
-    border-radius: 50%;
-    position: relative; z-index: 2;
-  }
+.skin-folder {
+  background: rgba(255,255,255,0.22);
+  border: 2px solid rgba(255,255,255,0.55);
+  border-radius: 22px; padding: 14px 16px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 16px;
+  transition: transform 0.1s, background 0.1s;
+  backdrop-filter: blur(6px);
+}
+.skin-folder:active { transform: scale(0.97); background: rgba(255,255,255,0.32); }
  
-  .skin-name {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 11px; color: #fff;
-    text-shadow: 1px 1px 0 #2a7faa;
-    text-align: center; margin-top: 12px;
-    min-width: 160px; text-align: center;
-  }
+.skin-folder-grid {
+  width: 76px; height: 76px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.28);
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 4px; padding: 5px; flex-shrink: 0; overflow: hidden;
+}
  
-  .skin-dots {
-    display: flex; gap: 8px; margin-bottom: 24px;
-  }
-  .skin-dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: rgba(255,255,255,0.4);
-    transition: background 0.2s, transform 0.2s;
-  }
-  .skin-dot.active { background: #fff; transform: scale(1.3); }
+.folder-mini {
+  border-radius: 50%; width: 100%; height: 100%;
+}
  
-  .btn-choose {
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(11px, 3.5vw, 14px);
-    background: #FFD700; color: #1a3a4a;
-    border: none; border-radius: 14px; padding: 16px 40px;
-    cursor: pointer;
-    box-shadow: 0 6px 0 #B8860B, 0 10px 20px rgba(0,0,0,0.2);
-    transition: transform 0.08s, box-shadow 0.08s;
-    margin-bottom: 16px;
-  }
-  .btn-choose:active { transform: translateY(4px); box-shadow: 0 2px 0 #B8860B; }
-  /* Estado: seleccionada actualmente */
-  .btn-choose.is-active {
-    background: #48CFAD; color: #fff;
-    box-shadow: 0 6px 0 #2e9b7e, 0 10px 20px rgba(0,0,0,0.15);
-    cursor: default;
-  }
-  /* Estado: no se puede comprar (monedas insuficientes) */
-  .btn-choose.cant-buy {
-    background: #ccc; color: #888;
-    box-shadow: 0 6px 0 #999;
-    cursor: not-allowed;
-  }
+.skin-folder-info { flex: 1; }
+.skin-folder-label {
+  font-family: 'Press Start 2P', monospace; font-size: 12px;
+  color: #fff; text-shadow: 1px 1px 0 #2a7faa; display: block; margin-bottom: 4px;
+}
+.skin-folder-count {
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
  
-  /* Badge de precio / estado en el selector */
-  .skin-status-badge {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-    padding: 5px 14px;
-    border-radius: 20px;
-    margin-bottom: 18px;
-    display: inline-block;
-    text-align: center;
-  }
-  .skin-status-badge.free    { background: #48CFAD; color: #fff; }
-  .skin-status-badge.locked  { background: rgba(255,255,255,0.85); color: #c8860a; }
-  .skin-status-badge.owned   { background: rgba(255,255,255,0.7); color: #2a7faa; }
-  .skin-status-badge.active  { background: #FFD700; color: #7a4800; }
+.skin-folder-arrow {
+  font-size: 24px; color: rgba(255,255,255,0.8);
+}
  
-  .btn-back-skins {
-    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 14px;
-    background: rgba(255,255,255,0.78); color: #2a7faa;
-    border: 2px solid #2a7faa; border-radius: 10px; padding: 8px 22px;
-    cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    transition: background 0.15s, transform 0.1s;
-  }
-  .btn-back-skins:active { transform: scale(0.96); }
+/* ===================== SKINS: GRID DE CATEGORÍA ===================== */
+#skinsCatScreen { justify-content: flex-start; z-index: 115; }
  
-  /* ===================== PATCH NOTES MODAL ===================== */
-  #patchModal {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,30,60,0.55); z-index: 300;
-    align-items: center; justify-content: center; overflow: hidden;
-  }
-  #patchModal.open { display: flex; }
+.skin-cat-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 18px 16px 10px; width: 100%; flex-shrink: 0;
+}
+.btn-back-cat {
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 20px;
+  color: #fff; background: rgba(0,0,0,0.18);
+  border: none; border-radius: 50%; width: 38px; height: 38px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.btn-back-cat:active { background: rgba(0,0,0,0.3); }
+.skin-cat-title {
+  font-family: 'Press Start 2P', monospace; font-size: 13px;
+  color: #fff; text-shadow: 2px 2px 0 #2a7faa;
+}
  
-  .patch-box {
-    background: #e8f6ff; border: 3px solid #2a7faa; border-radius: 18px;
-    width: 88%; max-width: 360px; max-height: 80vh;
-    overflow-y: scroll; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-    padding: 22px 20px 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.25);
-    position: relative;
-  }
-  .patch-box h2 {
-    font-family: 'Press Start 2P', monospace; font-size: 13px; color: #2a7faa;
-    margin-bottom: 18px; text-align: center; line-height: 1.6;
-  }
-  .patch-entry { margin-bottom: 18px; border-left: 4px solid #5BC8F5; padding-left: 12px; }
-  .patch-version { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #1a5f80; margin-bottom: 6px; }
-  .patch-entry ul { list-style: none; padding: 0; }
-  .patch-entry ul li {
-    font-size: 13px; color: #1a3a4a; margin-bottom: 5px;
-    padding-left: 14px; position: relative; line-height: 1.5;
-  }
-  .patch-entry ul li::before { content: '▸'; position: absolute; left: 0; color: #5BC8F5; font-size: 11px; }
-  .btn-close-patch {
-    display: block; margin: 14px auto 0;
-    font-family: 'Press Start 2P', monospace; font-size: 10px;
-    background: #2a7faa; color: white; border: none; border-radius: 10px;
-    padding: 10px 24px; cursor: pointer; box-shadow: 0 4px 0 #1a5070; transition: transform 0.08s;
-  }
-  .btn-close-patch:active { transform: translateY(2px); box-shadow: 0 2px 0 #1a5070; }
+.skin-grid-scroll {
+  flex: 1; overflow-y: scroll; padding: 10px 14px 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px;
+  align-content: start; width: 100%;
+}
  
-  /* ===================== GAME ===================== */
-  #gameWrap { display: none; position: fixed; inset: 0; background: #87CEEB; }
-  #gameCanvas { display: block; width: 100%; height: 100%; }
+.skin-grid-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  cursor: pointer; position: relative;
+}
+.skin-grid-item:active .skin-grid-canvas { transform: scale(0.93); }
  
-  #hud {
-    position: absolute; top: 16px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 28px;
-    pointer-events: none; align-items: center;
-  }
-  #scoreDisplay {
-    font-family: 'Press Start 2P', monospace; font-size: clamp(20px, 6vw, 28px);
-    color: white; text-shadow: 2px 2px 0 #1a5f80, 3px 3px 0 rgba(0,0,0,0.2);
-  }
-  #hudCoins {
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(0,0,0,0.22); border-radius: 20px; padding: 4px 12px;
-  }
-  .hud-coin-icon {
-    width: 18px; height: 18px;
-    background: radial-gradient(circle at 35% 35%, #FFE66D, #F4C430, #c8860a);
-    border-radius: 50%;
-    box-shadow: inset -2px -2px 3px rgba(0,0,0,0.2);
-  }
-  #hudCoinCount {
-    font-family: 'Press Start 2P', monospace; font-size: 14px;
-    color: #FFE066; text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
-  }
+.skin-grid-canvas {
+  width: 74px; height: 74px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.55);
+  transition: transform 0.1s, border-color 0.15s;
+  display: block;
+}
+.skin-grid-canvas.is-active-skin {
+  border-color: #FFD700;
+  box-shadow: 0 0 14px rgba(255,215,0,0.7);
+}
  
-  #gameOver {
-    display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.45);
-    align-items: center; justify-content: center; flex-direction: column; z-index: 50;
-  }
-  #gameOver.show { display: flex; }
-  .go-box {
-    background: #e8f6ff; border: 3px solid #2a7faa; border-radius: 18px;
-    padding: 28px 36px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-  }
-  .go-box h2 { font-family: 'Press Start 2P', monospace; font-size: 16px; color: #c0392b; margin-bottom: 14px; }
-  .go-score  { font-family: 'Press Start 2P', monospace; font-size: 13px; color: #1a3a4a; margin-bottom: 4px; }
-  .go-best   { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #2a7faa; margin-bottom: 4px; }
-  .go-coins  { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #c8860a; margin-bottom: 18px; }
-  .go-btns   { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn-retry {
-    font-family: 'Press Start 2P', monospace; font-size: 11px;
-    background: #FFD700; color: #1a3a4a; border: none; border-radius: 10px;
-    padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 0 #B8860B; transition: transform 0.08s;
-  }
-  .btn-retry:active { transform: translateY(2px); box-shadow: 0 2px 0 #B8860B; }
-  .btn-menu-go {
-    font-family: 'Press Start 2P', monospace; font-size: 11px;
-    background: #5BC8F5; color: white; border: none; border-radius: 10px;
-    padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 0 #2a7faa; transition: transform 0.08s;
-  }
-  .btn-menu-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #2a7faa; }
+.skin-grid-name {
+  font-family: 'Press Start 2P', monospace; font-size: 6.5px;
+  color: #fff; text-align: center; text-shadow: 1px 1px 0 #2a7faa;
+  line-height: 1.5; max-width: 78px;
+}
  
-  #countdown {
-    display: none; position: absolute; inset: 0;
-    align-items: center; justify-content: center; pointer-events: none; z-index: 40;
-  }
-  #countdown.show { display: flex; }
-  #cdNum {
-    font-family: 'Press Start 2P', monospace; font-size: 72px; color: white;
-    text-shadow: 4px 4px 0 #2a7faa; animation: popNum 0.8s ease;
-  }
-  @keyframes popNum {
-    0%   { transform: scale(0.5); opacity: 0; }
-    40%  { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(1);   opacity: 1; }
-  }
+.skin-lock-icon {
+  position: absolute; top: 1px; right: 4px;
+  width: 22px; height: 22px;
+  background: rgba(0,0,0,0.55); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+ 
+/* ===================== SKINS: DETAIL OVERLAY ===================== */
+#skinDetailOverlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,20,50,0.70); z-index: 125;
+  align-items: center; justify-content: center;
+}
+#skinDetailOverlay.open { display: flex; }
+ 
+.skin-detail-box {
+  background: #e8f6ff; border: 3px solid #2a7faa;
+  border-radius: 24px; padding: 28px 24px 22px;
+  width: 86%; max-width: 300px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  position: relative;
+}
+ 
+.skin-detail-close {
+  position: absolute; top: 12px; right: 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px;
+  color: #2a7faa; background: none; border: none; cursor: pointer;
+}
+ 
+.skin-detail-wrap {
+  width: 110px; height: 110px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.skin-detail-wrap::before {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  background: conic-gradient(#FFD700, #FFF066, #FFD700, #FFA500, #FFD700);
+  animation: spinGlow 3s linear infinite; z-index: 0;
+}
+@keyframes spinGlow { to { transform: rotate(360deg); } }
+.skin-detail-wrap::after {
+  content: ''; position: absolute; inset: -1px; border-radius: 50%;
+  background: #e8f6ff; z-index: 1;
+}
+#skinDetailCanvas {
+  width: 102px; height: 102px; border-radius: 50%;
+  position: relative; z-index: 2;
+}
+ 
+.skin-detail-name {
+  font-family: 'Press Start 2P', monospace; font-size: 10px;
+  color: #1a3a4a; text-align: center; line-height: 1.6;
+}
+ 
+.skin-detail-badge {
+  font-family: 'Press Start 2P', monospace; font-size: 10px;
+  padding: 5px 14px; border-radius: 20px; text-align: center;
+}
+.skin-detail-badge.free    { background: #48CFAD; color: #fff; }
+.skin-detail-badge.locked  { background: #ffe8b0; color: #c8860a; }
+.skin-detail-badge.owned   { background: #c0e8ff; color: #2a7faa; }
+.skin-detail-badge.active  { background: #FFD700; color: #7a4800; }
+ 
+.btn-detail-action {
+  font-family: 'Press Start 2P', monospace; font-size: 10px;
+  border: none; border-radius: 12px; padding: 13px 28px;
+  cursor: pointer; width: 100%; transition: transform 0.08s;
+}
+.btn-detail-action.buy    { background: #FFD700; color: #1a3a4a; box-shadow: 0 4px 0 #B8860B; }
+.btn-detail-action.select { background: #5BC8F5; color: #fff; box-shadow: 0 4px 0 #2a7faa; }
+.btn-detail-action.active { background: #48CFAD; color: #fff; box-shadow: 0 4px 0 #2e9b7e; cursor: default; }
+.btn-detail-action.cant   { background: #ccc; color: #888; box-shadow: 0 4px 0 #999; cursor: not-allowed; }
+.btn-detail-action:not(.cant):not(.active):active { transform: translateY(3px); }
+ 
+/* ===================== FONDOS SCREEN ===================== */
+#bgScreen { justify-content: center; }
+ 
+.skin-selector {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 16px;
+}
+.skin-arrow {
+  font-size: 36px; color: #fff;
+  background: rgba(0,0,0,0.18); border: none;
+  border-radius: 50%; width: 52px; height: 52px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: transform 0.1s; flex-shrink: 0;
+}
+.skin-arrow:active { transform: scale(0.9); }
+ 
+.bg-preview-wrap {
+  width: 160px; height: 100px; border-radius: 14px;
+  overflow: hidden; border: 3px solid rgba(255,255,255,0.7);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+#bgPreviewCanvas { width: 160px; height: 100px; display: block; }
+ 
+.skin-name {
+  font-family: 'Press Start 2P', monospace; font-size: 10px; color: #fff;
+  text-shadow: 1px 1px 0 #2a7faa; text-align: center; margin-top: 10px;
+}
+ 
+.skin-dots { display: flex; gap: 8px; margin-bottom: 16px; }
+.skin-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); transition: background 0.2s, transform 0.2s;
+}
+.skin-dot.active { background: #fff; transform: scale(1.3); }
+ 
+.skin-status-badge {
+  font-family: 'Press Start 2P', monospace; font-size: 11px;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 14px; display: inline-block; text-align: center;
+}
+.skin-status-badge.free   { background: #48CFAD; color: #fff; }
+.skin-status-badge.locked { background: rgba(255,255,255,0.85); color: #c8860a; }
+.skin-status-badge.owned  { background: rgba(255,255,255,0.7); color: #2a7faa; }
+.skin-status-badge.active { background: #FFD700; color: #7a4800; }
+ 
+.btn-choose {
+  font-family: 'Press Start 2P', monospace; font-size: clamp(11px,3.5vw,13px);
+  background: #FFD700; color: #1a3a4a;
+  border: none; border-radius: 14px; padding: 14px 36px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #B8860B, 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.08s, box-shadow 0.08s; margin-bottom: 14px;
+}
+.btn-choose:active { transform: translateY(4px); box-shadow: 0 2px 0 #B8860B; }
+.btn-choose.is-active { background: #48CFAD; color: #fff; box-shadow: 0 6px 0 #2e9b7e; cursor: default; }
+.btn-choose.cant-buy  { background: #ccc; color: #888; box-shadow: 0 6px 0 #999; cursor: not-allowed; }
+ 
+/* ===================== PATCH MODAL ===================== */
+#patchModal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,30,60,0.55); z-index: 300;
+  align-items: center; justify-content: center; overflow: hidden;
+}
+#patchModal.open { display: flex; }
+ 
+.patch-box {
+  background: #e8f6ff; border: 3px solid #2a7faa; border-radius: 18px;
+  width: 88%; max-width: 360px; max-height: 80vh;
+  overflow-y: scroll; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 22px 20px 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); position: relative;
+}
+.patch-box h2 {
+  font-family: 'Press Start 2P', monospace; font-size: 13px; color: #2a7faa;
+  margin-bottom: 18px; text-align: center; line-height: 1.6;
+}
+.patch-entry { margin-bottom: 18px; border-left: 4px solid #5BC8F5; padding-left: 12px; }
+.patch-version { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #1a5f80; margin-bottom: 6px; }
+.patch-entry ul { list-style: none; padding: 0; }
+.patch-entry ul li {
+  font-size: 13px; color: #1a3a4a; margin-bottom: 5px;
+  padding-left: 14px; position: relative; line-height: 1.5;
+}
+.patch-entry ul li::before { content: '▸'; position: absolute; left: 0; color: #5BC8F5; font-size: 11px; }
+.btn-close-patch {
+  display: block; margin: 14px auto 0;
+  font-family: 'Press Start 2P', monospace; font-size: 10px;
+  background: #2a7faa; color: white; border: none; border-radius: 10px;
+  padding: 10px 24px; cursor: pointer; box-shadow: 0 4px 0 #1a5070; transition: transform 0.08s;
+}
+.btn-close-patch:active { transform: translateY(2px); box-shadow: 0 2px 0 #1a5070; }
+ 
+/* ===================== GAME ===================== */
+#gameWrap { display: none; position: fixed; inset: 0; background: #87CEEB; }
+#gameCanvas { display: block; width: 100%; height: 100%; }
+ 
+#hud {
+  position: absolute; top: 16px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 22px;
+  pointer-events: none; align-items: center;
+}
+#scoreDisplay {
+  font-family: 'Press Start 2P', monospace; font-size: clamp(20px, 6vw, 28px);
+  color: white; text-shadow: 2px 2px 0 #1a5f80, 3px 3px 0 rgba(0,0,0,0.2);
+}
+#hudCoins {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(0,0,0,0.22); border-radius: 20px; padding: 4px 12px;
+}
+.hud-coin-icon {
+  width: 18px; height: 18px;
+  background: radial-gradient(circle at 35% 35%, #FFE66D, #F4C430, #c8860a);
+  border-radius: 50%; box-shadow: inset -2px -2px 3px rgba(0,0,0,0.2);
+}
+#hudCoinCount {
+  font-family: 'Press Start 2P', monospace; font-size: 14px;
+  color: #FFE066; text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+}
+ 
+#gameOver {
+  display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+  align-items: center; justify-content: center; flex-direction: column; z-index: 50;
+}
+#gameOver.show { display: flex; }
+.go-box {
+  background: #e8f6ff; border: 3px solid #2a7faa; border-radius: 18px;
+  padding: 28px 36px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.go-box h2 { font-family: 'Press Start 2P', monospace; font-size: 16px; color: #c0392b; margin-bottom: 14px; }
+.go-score  { font-family: 'Press Start 2P', monospace; font-size: 13px; color: #1a3a4a; margin-bottom: 4px; }
+.go-best   { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #2a7faa; margin-bottom: 4px; }
+.go-coins  { font-family: 'Press Start 2P', monospace; font-size: 10px; color: #c8860a; margin-bottom: 18px; }
+.go-btns   { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-retry {
+  font-family: 'Press Start 2P', monospace; font-size: 11px;
+  background: #FFD700; color: #1a3a4a; border: none; border-radius: 10px;
+  padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 0 #B8860B; transition: transform 0.08s;
+}
+.btn-retry:active { transform: translateY(2px); box-shadow: 0 2px 0 #B8860B; }
+.btn-menu-go {
+  font-family: 'Press Start 2P', monospace; font-size: 11px;
+  background: #5BC8F5; color: white; border: none; border-radius: 10px;
+  padding: 12px 22px; cursor: pointer; box-shadow: 0 4px 0 #2a7faa; transition: transform 0.08s;
+}
+.btn-menu-go:active { transform: translateY(2px); box-shadow: 0 2px 0 #2a7faa; }
+ 
+#countdown {
+  display: none; position: absolute; inset: 0;
+  align-items: center; justify-content: center; pointer-events: none; z-index: 40;
+}
+#countdown.show { display: flex; }
+#cdNum {
+  font-family: 'Press Start 2P', monospace; font-size: 72px; color: white;
+  text-shadow: 4px 4px 0 #2a7faa; animation: popNum 0.8s ease;
+}
+@keyframes popNum {
+  0%   { transform: scale(0.5); opacity: 0; }
+  40%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
 </style>
 </head>
 <body>
  
 <!-- ============ SONIDOS ============ -->
 <!--
-  Poné tus archivos de audio en una carpeta llamada "sounds/" junto al HTML.
-  Nombres exactos:
-    sounds/btn.mp3      — clic en botones del menú
-    sounds/flap.mp3     — cada vez que el pájaro salta
-    sounds/point.mp3    — al pasar una cañería y sumar punto
-    sounds/coin.mp3     — al recolectar una moneda
-    sounds/die.mp3      — cuando el pájaro choca y pierde
-    sounds/ambient.mp3  — música/ambiente de fondo en loop
+  sounds/btn.mp3 / sounds/flap.mp3 / sounds/point.mp3 / sounds/coin.mp3 / sounds/die.mp3 / sounds/ambient.mp3
  
-  Poné las imágenes de skins en una carpeta llamada "skins/" junto al HTML.
-  Nombres exactos (imágenes circulares, idealmente 200x200 px):
-    skins/skin1.png  — Pajarito
-    skins/skin2.png  — Albion
-    skins/skin3.png  — Sonic Realista
-    skins/skin4.png  — Tung Tung Tung Sahur
-    skins/skin5.png  — Skin 67
-    skins/skin6.png  — Pajarito Gordito
-    skins/skin7.png  — Pintos El Alfa
-    skins/skin8.png  — Roba Wachas
-    skins/skin9.png  — IvanaBanana
-    skins/skin10.png — Polloniña
-    skins/skin11.png — Vauti
-    skins/skin12.png — Admin
-    skins/skin13.png — La Virgoneta
-    skins/skin14.png — Marcos Vagabund
-    skins/skin15.png — Chiche Pequeño
-    skins/skin16.png — Tristan
-    skins/skin17.png — Pepo y Admin
-    skins/skin18.png — Chiche Bomba
-    skins/skin19.png — Emii
-    skins/skin20.png — Admin x Mate Ivana
-    skins/skin21.png — Pintos y Admin
+  skins/skin1.png  — Pajarito          skins/skin2.png  — Albion
+  skins/skin3.png  — Sonic Realista    skins/skin4.png  — Tung Tung Tung Sahur
+  skins/skin5.png  — Skin 67           skins/skin6.png  — Pajarito Gordito
+  skins/skin7.png  — Pintos El Alfa    skins/skin8.png  — luabecco
+  skins/skin9.png  — IvanaBanana       skins/skin10.png — Polloniña
+  skins/skin11.png — Vauti             skins/skin12.png — Admin
+  skins/skin13.png — La Virgoneta      skins/skin14.png — Marcos Vagabund
+  skins/skin15.png — Chiche Pequeño    skins/skin16.png — Tristan
+  skins/skin17.png — Pepo y Admin      skins/skin18.png — Chiche Bomba
+  skins/skin19.png — Emii              skins/skin20.png — Admin x Mate Ivana
+  skins/skin21.png — Pintos y Admin
+ 
+  backgrounds/bg2.png...bg5.png — fondos opcionales (150 monedas c/u)
 -->
 <audio id="snd-btn"     src="sounds/btn.mp3"     preload="auto"></audio>
 <audio id="snd-flap"    src="sounds/flap.mp3"    preload="auto"></audio>
@@ -463,124 +592,165 @@
   </a>
  
   <div class="menu-title">CHICHE<br>BIRD</div>
- 
-  <!-- Mascota del menú: muestra la skin activa -->
   <canvas id="menuBirdCanvas" class="bird-mascot" width="90" height="90"></canvas>
  
-  <button class="btn-play" onclick="playBtn(); startCountdown()">▶ JUGAR</button>
-  <button class="btn-skins" onclick="playBtn(); openSkins()">🎨 SKINS</button>
+  <button class="btn-play"   onclick="playBtn(); startCountdown()">▶ JUGAR</button>
+  <button class="btn-skins"  onclick="playBtn(); openSkins()">🎨 SKINS</button>
+  <button class="btn-fondos" onclick="playBtn(); openBgScreen()">🌅 FONDOS</button>
  
-  <!-- Contador de monedas -->
-  <div class="coin-display">
-    <div class="coin-icon"></div>
-    <span id="menuCoinCount">0</span>
+  <div class="menu-bottom-row">
+    <div class="coin-display">
+      <div class="coin-icon"></div>
+      <span id="menuCoinCount">0</span>
+    </div>
+    <button class="btn-mute" id="btnMute" onclick="toggleMute()">🔊</button>
   </div>
 </div>
  
-<!-- ============ SKINS SCREEN ============ -->
-<div id="skinsScreen">
+<!-- ============ SKINS: CATEGORÍAS ============ -->
+<div id="skinsScreen" class="full-screen">
   <div class="cloud c1"></div>
   <div class="cloud c2"></div>
+  <div class="screen-title">🎨 SKINS</div>
  
-  <div class="skins-title">🎨 SKINS</div>
- 
-  <div class="skin-selector">
-    <button class="skin-arrow" onclick="playBtn(); changeSkin(-1)">‹</button>
- 
-    <div style="display:flex; flex-direction:column; align-items:center;">
-      <div class="skin-preview-wrap">
-        <!-- Se usa canvas para dibujar el pájaro si no hay imagen -->
-        <canvas id="skinPreviewCanvas" width="118" height="118"></canvas>
+  <div class="skin-categories">
+    <!-- Personas -->
+    <div class="skin-folder" onclick="playBtn(); openSkinCat('personas')">
+      <div class="skin-folder-grid" id="folderPersonas"></div>
+      <div class="skin-folder-info">
+        <span class="skin-folder-label">👤 Personas</span>
+        <span class="skin-folder-count">13 skins</span>
       </div>
-      <div class="skin-name" id="skinPreviewName">Skin 1</div>
+      <span class="skin-folder-arrow">›</span>
     </div>
- 
-    <button class="skin-arrow" onclick="playBtn(); changeSkin(1)">›</button>
+    <!-- Memes -->
+    <div class="skin-folder" onclick="playBtn(); openSkinCat('memes')">
+      <div class="skin-folder-grid" id="folderMemes"></div>
+      <div class="skin-folder-info">
+        <span class="skin-folder-label">😂 Memes</span>
+        <span class="skin-folder-count">5 skins</span>
+      </div>
+      <span class="skin-folder-arrow">›</span>
+    </div>
+    <!-- Animales -->
+    <div class="skin-folder" onclick="playBtn(); openSkinCat('animales')">
+      <div class="skin-folder-grid" id="folderAnimales"></div>
+      <div class="skin-folder-info">
+        <span class="skin-folder-label">🐦 Animales</span>
+        <span class="skin-folder-count">3 skins</span>
+      </div>
+      <span class="skin-folder-arrow">›</span>
+    </div>
   </div>
  
-  <!-- Puntos indicadores -->
-  <div class="skin-dots" id="skinDots"></div>
- 
-  <!-- Badge de estado (precio / desbloqueada / activa) -->
-  <div class="skin-status-badge" id="skinStatusBadge">🪙 75</div>
- 
-  <button class="btn-choose" id="btnChoose" onclick="playBtn(); chooseSkin()">✔ ELEGIR</button>
-  <button class="btn-back-skins" onclick="playBtn(); closeSkins()">← VOLVER</button>
+  <button class="btn-back" onclick="playBtn(); closeSkins()">← VOLVER</button>
 </div>
  
-<!-- ============ PATCH NOTES MODAL ============ -->
+<!-- ============ SKINS: GRID DE CATEGORÍA ============ -->
+<div id="skinsCatScreen" class="full-screen" style="z-index:115;">
+  <div class="skin-cat-header">
+    <button class="btn-back-cat" onclick="playBtn(); closeSkinCat()">‹</button>
+    <span class="skin-cat-title" id="catScreenTitle">Personas</span>
+  </div>
+  <div class="skin-grid-scroll" id="skinGrid"></div>
+</div>
+ 
+<!-- ============ SKINS: DETAIL OVERLAY ============ -->
+<div id="skinDetailOverlay">
+  <div class="skin-detail-box">
+    <button class="skin-detail-close" onclick="closeSkinDetail()">✕</button>
+    <div class="skin-detail-wrap">
+      <canvas id="skinDetailCanvas" width="102" height="102"></canvas>
+    </div>
+    <div class="skin-detail-name" id="skinDetailName"></div>
+    <div class="skin-detail-badge" id="skinDetailBadge"></div>
+    <button class="btn-detail-action" id="skinDetailBtn" onclick="confirmSkinDetail()"></button>
+  </div>
+</div>
+ 
+<!-- ============ FONDOS SCREEN ============ -->
+<div id="bgScreen" class="full-screen">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="screen-title">🌅 FONDOS</div>
+ 
+  <div class="skin-selector">
+    <button class="skin-arrow" onclick="playBtn(); changeBg(-1)">‹</button>
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <div class="bg-preview-wrap">
+        <canvas id="bgPreviewCanvas" width="160" height="100"></canvas>
+      </div>
+      <div class="skin-name" id="bgPreviewName">Cielo Azul</div>
+    </div>
+    <button class="skin-arrow" onclick="playBtn(); changeBg(1)">›</button>
+  </div>
+ 
+  <div class="skin-dots" id="bgDots"></div>
+  <div class="skin-status-badge" id="bgStatusBadge"></div>
+  <button class="btn-choose" id="btnChooseBg" onclick="playBtn(); chooseBg()">✔ ELEGIR</button>
+  <button class="btn-back" onclick="playBtn(); closeBgScreen()">← VOLVER</button>
+</div>
+ 
+<!-- ============ PATCH NOTES ============ -->
 <div id="patchModal">
   <div class="patch-box">
     <h2>📋 NOTAS DE<br>PARCHE</h2>
  
     <div class="patch-entry">
+      <div class="patch-version">v1.0.7 — Nuevo menú skins, fondos y mute</div>
+      <ul>
+        <li>Skin 8 renombrada a luabecco (precio: 100 monedas).</li>
+        <li>Nuevo menú de skins con categorías: Personas (13), Memes (5) y Animales (3).</li>
+        <li>Las skins se muestran en una grilla tipo carpeta de apps. Tocá una para ver detalle, precio y comprar.</li>
+        <li>Sistema de fondos de juego: 5 fondos disponibles (el primero gratis, los demás 150 monedas).</li>
+        <li>Los fondos se seleccionan con las flechas igual que las skins antiguas.</li>
+        <li>Botón para silenciar/activar todos los sonidos del juego.</li>
+        <li>Velocidad máxima aumentada a 0.0085.</li>
+      </ul>
+    </div>
+ 
+    <div class="patch-entry">
       <div class="patch-version">v1.0.6 — 14 skins nuevas y velocidad máxima</div>
       <ul>
-        <li>Skin 6 restaurada: Pajarito Gordito (75 monedas) en su posición original.</li>
-        <li>Pintos El Alfa pasa a ser skin 7 (167 monedas). Todas las nuevas skins se corrieron 1 lugar.</li>
+        <li>Skin 6 restaurada: Pajarito Gordito (75 monedas).</li>
+        <li>Pintos El Alfa pasa a ser skin 7 (167 monedas).</li>
         <li>Total de skins disponibles: 21.</li>
-        <li>Velocidad máxima del juego aumentada a 0.0075 (antes 0.0055).</li>
+        <li>Velocidad máxima del juego aumentada a 0.0075.</li>
       </ul>
     </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.5 — Nuevos nombres y Skin 6</div>
       <ul>
-        <li>Skin 1 renombrada: Pajarito.</li>
-        <li>Skin 2 renombrada: Albion.</li>
-        <li>Skin 3 renombrada: Sonic Realista.</li>
-        <li>Skin 4 renombrada: Tung Tung Tung Sahur.</li>
-        <li>Skin 5 renombrada: Skin 67.</li>
-        <li>Agregada nueva Skin 6: Pajarito Gordito (75 monedas) — colocá la imagen en skins/skin6.png.</li>
+        <li>Skins 1-5 renombradas. Skin 6 Pajarito Gordito agregada.</li>
       </ul>
     </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.4 — Skins con costo y mascota dinámica</div>
       <ul>
-        <li>Las skins 2, 3 y 4 cuestan 75 monedas cada una.</li>
-        <li>La skin 5 cuesta 67 monedas (precio especial).</li>
-        <li>La skin 1 (Chiche Clásico) es gratis y viene desbloqueada.</li>
-        <li>Las skins compradas se guardan permanentemente en el dispositivo.</li>
-        <li>El selector de skins muestra el precio, estado bloqueado/desbloqueado/activo.</li>
-        <li>La mascota del menú principal ahora muestra la skin seleccionada actualmente.</li>
+        <li>Skins con precio en monedas. Mascota del menú muestra skin activa.</li>
       </ul>
     </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.3 — Monedas, Skins y mejoras</div>
       <ul>
-        <li>Agregado sistema de monedas: aparecen una sí, una no entre los tubos y se suman a un contador global guardado en el dispositivo.</li>
-        <li>Contador de monedas visible en el HUD durante la partida y en el menú principal.</li>
-        <li>Monedas acumuladas guardadas entre sesiones.</li>
-        <li>Implementado sistema de Skins: 5 skins seleccionables con selector de flechas.</li>
-        <li>El menú de skins muestra una previsualización circular de cada skin.</li>
-        <li>La skin elegida se aplica al pájaro durante la partida y se guarda.</li>
-        <li>Las imágenes de skins van en la carpeta skins/ (skin1.png a skin5.png).</li>
-        <li>Sonido de ambiente (sounds/ambient.mp3) en loop agregado al menú.</li>
-        <li>Sonido de moneda (sounds/coin.mp3) al recolectar monedas.</li>
-        <li>Arreglada la generación de tubos: la diferencia de altura entre tubos consecutivos ahora es limitada, evitando saltos bruscos entre muy arriba y muy abajo.</li>
-        <li>Espaciado entre tubos más consistente según el tamaño de pantalla.</li>
+        <li>Sistema de monedas, skins seleccionables, sonido ambiente, tubos equilibrados.</li>
       </ul>
     </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.2 — Sonidos y fixes</div>
       <ul>
-        <li>Arreglado el scroll del modal de notas de parche en celular.</li>
-        <li>Agregado sistema de sonidos: salto, botones, punto y game over.</li>
-        <li>Los sonidos se cargan desde la carpeta sounds/ junto al HTML.</li>
+        <li>Scroll en notas de parche en mobile. Sonidos de salto, botones, punto y game over.</li>
       </ul>
     </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.1 — Arreglos de física</div>
       <ul>
-        <li>Gravedad reducida: el pájaro ya no cae tan rápido.</li>
-        <li>Salto más suave y controlable.</li>
-        <li>Canvas a pantalla completa sin restricción de aspecto.</li>
-        <li>Brecha entre cañerías aumentada.</li>
-        <li>Agregado botón de Instagram en el menú principal.</li>
+        <li>Gravedad reducida, salto más suave, canvas pantalla completa, brecha de cañerías aumentada.</li>
       </ul>
     </div>
  
@@ -588,13 +758,6 @@
       <div class="patch-version">v1.0.0 — Lanzamiento</div>
       <ul>
         <li>Lanzamiento inicial de Chiche Bird.</li>
-        <li>Menú principal con fondo celeste animado y nubes flotantes.</li>
-        <li>Gameplay estilo Flappy Bird optimizado para mobile.</li>
-        <li>Sistema de puntuación y mejor puntaje guardado localmente.</li>
-        <li>Cañerías con dificultad creciente.</li>
-        <li>Animación de aleteo del pájaro durante el vuelo.</li>
-        <li>Cuenta regresiva 3-2-1 antes de empezar.</li>
-        <li>Pantalla de Game Over con botones Reintentar y Menú.</li>
       </ul>
     </div>
  
@@ -629,6 +792,24 @@
  
 <script>
 // ============================
+//  MUTE
+// ============================
+let isMuted = localStorage.getItem('chicheMuted') === '1';
+function applyMute() {
+  const allAudio = document.querySelectorAll('audio');
+  allAudio.forEach(a => { a.muted = isMuted; });
+  const btn = document.getElementById('btnMute');
+  if (btn) { btn.textContent = isMuted ? '🔇' : '🔊'; btn.classList.toggle('muted', isMuted); }
+}
+function toggleMute() {
+  isMuted = !isMuted;
+  localStorage.setItem('chicheMuted', isMuted ? '1' : '0');
+  applyMute();
+  if (!isMuted && ambientStarted) startAmbient();
+}
+applyMute();
+ 
+// ============================
 //  SONIDOS
 // ============================
 const sndBtn     = document.getElementById('snd-btn');
@@ -639,7 +820,7 @@ const sndDie     = document.getElementById('snd-die');
 const sndAmbient = document.getElementById('snd-ambient');
  
 function playSound(el, vol) {
-  if (!el) return;
+  if (!el || isMuted) return;
   try {
     if (vol !== undefined) el.volume = vol;
     el.currentTime = 0;
@@ -653,17 +834,10 @@ function playCoin()  { playSound(sndCoin, 0.7); }
 function playDie()   { playSound(sndDie); }
  
 function startAmbient() {
-  if (!sndAmbient) return;
-  try {
-    sndAmbient.volume = 0.25;
-    sndAmbient.play().catch(() => {});
-  } catch(e) {}
-}
-function stopAmbient() {
-  try { sndAmbient.pause(); sndAmbient.currentTime = 0; } catch(e) {}
+  if (!sndAmbient || isMuted) return;
+  try { sndAmbient.volume = 0.25; sndAmbient.play().catch(() => {}); } catch(e) {}
 }
  
-// Primer toque en el documento: iniciar ambient (política de autoplay)
 let ambientStarted = false;
 document.addEventListener('touchstart', () => {
   if (!ambientStarted) { ambientStarted = true; startAmbient(); }
@@ -673,211 +847,254 @@ document.addEventListener('click', () => {
 }, { once: false });
  
 // ============================
-//  SKINS
+//  SKINS — datos
 // ============================
-const SKIN_COUNT  = 21;
-const SKIN_NAMES  = [
-  'Pajarito', 'Albion', 'Sonic Realista', 'Tung Tung Tung Sahur', 'Skin 67',
-  'Pajarito Gordito', 'Pintos El Alfa', 'Roba Wachas', 'IvanaBanana', 'Polloniña',
-  'Vauti', 'Admin', 'La Virgoneta', 'Marcos Vagabund', 'Chiche Pequeño',
-  'Tristan', 'Pepo y Admin', 'Chiche Bomba', 'Emii', 'Admin x Mate Ivana',
+const SKIN_COUNT = 21;
+const SKIN_NAMES = [
+  'Pajarito','Albion','Sonic Realista','Tung Tung Tung Sahur','Skin 67',
+  'Pajarito Gordito','Pintos El Alfa','luabecco','IvanaBanana','Polloniña',
+  'Vauti','Admin','La Virgoneta','Marcos Vagabund','Chiche Pequeño',
+  'Tristan','Pepo y Admin','Chiche Bomba','Emii','Admin x Mate Ivana',
   'Pintos y Admin'
 ];
-const SKIN_COSTS  = [
-  0, 75, 75, 75, 67,
-  75, 167, 20, 150, 50,
-  160, 999, 180, 185, 150,
-  165, 1250, 500, 170, 999,
+const SKIN_COSTS = [
+  0,75,75,75,67,
+  75,167,100,150,50,
+  160,999,180,185,150,
+  165,1250,500,170,999,
   1999
 ];
- 
-// Colores placeholder por si no hay imagen
 const SKIN_COLORS = [
-  { body: '#FFD700', belly: '#FFF5CC', eye: '#111' },   // 0  Pajarito
-  { body: '#FF6B6B', belly: '#FFD0D0', eye: '#222' },   // 1  Albion
-  { body: '#48CFAD', belly: '#D4F5EC', eye: '#1a3a2a' },// 2  Sonic Realista
-  { body: '#A29BFE', belly: '#EAE8FF', eye: '#2d2080' },// 3  Tung Tung
-  { body: '#FD9644', belly: '#FFE0C0', eye: '#333' },   // 4  Skin 67
-  { body: '#E056A0', belly: '#FFD6EE', eye: '#6b002e' },// 5  Pajarito Gordito
-  { body: '#C084FC', belly: '#F3E8FF', eye: '#4a044e' },// 6  Pintos El Alfa
-  { body: '#20BF6B', belly: '#C8F5DC', eye: '#0a4a28' },// 7  Roba Wachas
-  { body: '#FACC15', belly: '#FEF9C3', eye: '#713f12' },// 8  IvanaBanana
-  { body: '#F472B6', belly: '#FCE7F3', eye: '#831843' },// 9  Polloniña
-  { body: '#38BDF8', belly: '#E0F2FE', eye: '#075985' },// 10 Vauti
-  { body: '#1e1e2e', belly: '#3d3d5c', eye: '#a855f7' },// 11 Admin
-  { body: '#6EE7B7', belly: '#D1FAE5', eye: '#064e3b' },// 12 La Virgoneta
-  { body: '#92400E', belly: '#FDE68A', eye: '#1c0a00' },// 13 Marcos Vagabund
-  { body: '#93C5FD', belly: '#DBEAFE', eye: '#1e3a5f' },// 14 Chiche Pequeño
-  { body: '#C4B5FD', belly: '#EDE9FE', eye: '#3b0764' },// 15 Tristan
-  { body: '#F97316', belly: '#FFEDD5', eye: '#431407' },// 16 Pepo y Admin
-  { body: '#EF4444', belly: '#FEE2E2', eye: '#450a0a' },// 17 Chiche Bomba
-  { body: '#F9A8D4', belly: '#FCE7F3', eye: '#500724' },// 18 Emii
-  { body: '#6366F1', belly: '#E0E7FF', eye: '#1e1b4b' },// 19 Admin x Mate Ivana
-  { body: '#0EA5E9', belly: '#E0F2FE', eye: '#082f49' },// 20 Pintos y Admin
+  {body:'#FFD700',belly:'#FFF5CC',eye:'#111'},
+  {body:'#FF6B6B',belly:'#FFD0D0',eye:'#222'},
+  {body:'#48CFAD',belly:'#D4F5EC',eye:'#1a3a2a'},
+  {body:'#A29BFE',belly:'#EAE8FF',eye:'#2d2080'},
+  {body:'#FD9644',belly:'#FFE0C0',eye:'#333'},
+  {body:'#E056A0',belly:'#FFD6EE',eye:'#6b002e'},
+  {body:'#C084FC',belly:'#F3E8FF',eye:'#4a044e'},
+  {body:'#20BF6B',belly:'#C8F5DC',eye:'#0a4a28'},
+  {body:'#FACC15',belly:'#FEF9C3',eye:'#713f12'},
+  {body:'#F472B6',belly:'#FCE7F3',eye:'#831843'},
+  {body:'#38BDF8',belly:'#E0F2FE',eye:'#075985'},
+  {body:'#1e1e2e',belly:'#3d3d5c',eye:'#a855f7'},
+  {body:'#6EE7B7',belly:'#D1FAE5',eye:'#064e3b'},
+  {body:'#92400E',belly:'#FDE68A',eye:'#1c0a00'},
+  {body:'#93C5FD',belly:'#DBEAFE',eye:'#1e3a5f'},
+  {body:'#C4B5FD',belly:'#EDE9FE',eye:'#3b0764'},
+  {body:'#F97316',belly:'#FFEDD5',eye:'#431407'},
+  {body:'#EF4444',belly:'#FEE2E2',eye:'#450a0a'},
+  {body:'#F9A8D4',belly:'#FCE7F3',eye:'#500724'},
+  {body:'#6366F1',belly:'#E0E7FF',eye:'#1e1b4b'},
+  {body:'#0EA5E9',belly:'#E0F2FE',eye:'#082f49'},
 ];
  
+// Categorías: índices 0-based
+const SKIN_CATEGORIES = {
+  personas: { label:'👤 Personas', indices:[6,7,8,10,11,13,14,15,16,17,18,19,20] },
+  memes:    { label:'😂 Memes',    indices:[1,2,3,4,12] },
+  animales: { label:'🐦 Animales', indices:[0,5,9] },
+};
+ 
 let currentSkinIndex  = parseInt(localStorage.getItem('chicheSkinIndex') || '0');
-let selectedSkinIndex = currentSkinIndex;
- 
-// Skins desbloqueadas: siempre la 0 está libre
-let unlockedSkins = JSON.parse(localStorage.getItem('chicheUnlocked') || '[0]');
+let selectedDetailIdx = 0;
+let unlockedSkins     = JSON.parse(localStorage.getItem('chicheUnlocked') || '[0]');
 if (!unlockedSkins.includes(0)) unlockedSkins.push(0);
- 
-function saveUnlocked() {
-  localStorage.setItem('chicheUnlocked', JSON.stringify(unlockedSkins));
-}
+function saveUnlocked() { localStorage.setItem('chicheUnlocked', JSON.stringify(unlockedSkins)); }
  
 // Precargar imágenes
 const skinImages = [];
 for (let i = 0; i < SKIN_COUNT; i++) {
   const img = new Image();
   img.src = `skins/skin${i + 1}.png`;
-  // Cuando cargue, refrescar mascota del menú si es la activa
   img.onload = () => {
     if (i === currentSkinIndex) drawMenuBird();
-    if (i === selectedSkinIndex && document.getElementById('skinsScreen').classList.contains('open')) {
-      drawSkinPreview(selectedSkinIndex);
-    }
+    refreshGridCanvas(i);
   };
   skinImages.push(img);
 }
  
-// Construir puntos del selector
-const skinDotsEl = document.getElementById('skinDots');
-for (let i = 0; i < SKIN_COUNT; i++) {
-  const dot = document.createElement('div');
-  dot.className = 'skin-dot' + (i === selectedSkinIndex ? ' active' : '');
-  skinDotsEl.appendChild(dot);
-}
- 
-function updateSkinDots() {
-  const dots = skinDotsEl.querySelectorAll('.skin-dot');
-  dots.forEach((d, i) => d.classList.toggle('active', i === selectedSkinIndex));
-}
- 
-// Actualiza badge de precio/estado y botón elegir
-function updateSkinChooseUI(idx) {
-  const badge  = document.getElementById('skinStatusBadge');
-  const btn    = document.getElementById('btnChoose');
-  const isOwned   = unlockedSkins.includes(idx);
-  const isActive  = idx === currentSkinIndex;
-  const cost      = SKIN_COSTS[idx];
-  const canAfford = totalCoins >= cost;
- 
-  badge.className = 'skin-status-badge';
-  btn.className   = 'btn-choose';
- 
-  if (isActive) {
-    badge.className += ' active';
-    badge.textContent = '✔ ACTIVA';
-    btn.textContent   = '✔ SELECCIONADA';
-    btn.classList.add('is-active');
-  } else if (isOwned) {
-    badge.className += ' owned';
-    badge.textContent = '✔ DESBLOQUEADA';
-    btn.textContent   = '✔ ELEGIR';
-  } else if (cost === 0) {
-    badge.className += ' free';
-    badge.textContent = '¡GRATIS!';
-    btn.textContent   = '✔ ELEGIR';
-  } else if (canAfford) {
-    badge.className += ' locked';
-    badge.textContent = `🪙 ${cost} monedas`;
-    btn.textContent   = `🪙 COMPRAR (${cost})`;
-  } else {
-    badge.className += ' locked';
-    badge.textContent = `🪙 ${cost} monedas`;
-    btn.textContent   = `🔒 SIN MONEDAS`;
-    btn.classList.add('cant-buy');
-  }
-}
- 
-// Dibuja skin en un canvas genérico (preview o menu)
-function drawSkinOnCanvas(targetCanvas, idx, size) {
-  const pctx   = targetCanvas.getContext('2d');
-  const W      = targetCanvas.width;
-  const H      = targetCanvas.height;
+// ============================
+//  DIBUJO DE SKIN EN CANVAS
+// ============================
+function drawSkinOnCanvas(tc, idx) {
+  if (!tc) return;
+  const pctx = tc.getContext('2d');
+  const W = tc.width, H = tc.height;
   const colors = SKIN_COLORS[idx];
-  const img    = skinImages[idx];
-  pctx.clearRect(0, 0, W, H);
- 
+  const img = skinImages[idx];
+  pctx.clearRect(0,0,W,H);
   pctx.save();
-  pctx.beginPath();
-  pctx.arc(W / 2, H / 2, W / 2, 0, Math.PI * 2);
-  pctx.clip();
- 
+  pctx.beginPath(); pctx.arc(W/2,H/2,W/2,0,Math.PI*2); pctx.clip();
   if (img && img.complete && img.naturalWidth > 0) {
-    pctx.drawImage(img, 0, 0, W, H);
+    pctx.drawImage(img,0,0,W,H);
   } else {
-    // Fondo del color
-    pctx.fillStyle = colors.body;
-    pctx.fillRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2, r = W * 0.38;
-    pctx.fillStyle = colors.body;
-    pctx.beginPath(); pctx.ellipse(cx, cy, r, r * 0.88, 0, 0, Math.PI * 2); pctx.fill();
-    pctx.fillStyle = colors.belly;
-    pctx.beginPath(); pctx.ellipse(cx + r*0.1, cy + r*0.2, r*0.55, r*0.42, 0, 0, Math.PI * 2); pctx.fill();
-    pctx.fillStyle = '#fff';
-    pctx.beginPath(); pctx.arc(cx + r*0.35, cy - r*0.25, r*0.28, 0, Math.PI * 2); pctx.fill();
-    pctx.fillStyle = colors.eye;
-    pctx.beginPath(); pctx.arc(cx + r*0.42, cy - r*0.28, r*0.14, 0, Math.PI * 2); pctx.fill();
-    pctx.fillStyle = '#FF8C00';
-    pctx.beginPath();
-    pctx.moveTo(cx + r*0.6, cy - r*0.08);
-    pctx.lineTo(cx + r*1.05, cy - r*0.2);
-    pctx.lineTo(cx + r*0.6, cy + r*0.08);
+    pctx.fillStyle = colors.body; pctx.fillRect(0,0,W,H);
+    const cx=W/2,cy=H/2,r=W*0.38;
+    pctx.fillStyle=colors.body; pctx.beginPath(); pctx.ellipse(cx,cy,r,r*0.88,0,0,Math.PI*2); pctx.fill();
+    pctx.fillStyle=colors.belly; pctx.beginPath(); pctx.ellipse(cx+r*.1,cy+r*.2,r*.55,r*.42,0,0,Math.PI*2); pctx.fill();
+    pctx.fillStyle='#fff'; pctx.beginPath(); pctx.arc(cx+r*.35,cy-r*.25,r*.28,0,Math.PI*2); pctx.fill();
+    pctx.fillStyle=colors.eye; pctx.beginPath(); pctx.arc(cx+r*.42,cy-r*.28,r*.14,0,Math.PI*2); pctx.fill();
+    pctx.fillStyle='#FF8C00'; pctx.beginPath();
+    pctx.moveTo(cx+r*.6,cy-r*.08); pctx.lineTo(cx+r*1.05,cy-r*.2); pctx.lineTo(cx+r*.6,cy+r*.08);
     pctx.closePath(); pctx.fill();
   }
   pctx.restore();
 }
  
-// Dibuja preview en el selector de skins
-function drawSkinPreview(idx) {
-  const previewCanvas = document.getElementById('skinPreviewCanvas');
-  drawSkinOnCanvas(previewCanvas, idx, 118);
-  document.getElementById('skinPreviewName').textContent = SKIN_NAMES[idx];
-  updateSkinChooseUI(idx);
-}
- 
-// Dibuja la mascota del menú con la skin actual
 function drawMenuBird() {
   const mc = document.getElementById('menuBirdCanvas');
-  if (!mc) return;
-  drawSkinOnCanvas(mc, currentSkinIndex, 90);
+  if (mc) drawSkinOnCanvas(mc, currentSkinIndex);
 }
-// Dibujar al cargar
 drawMenuBird();
  
-function changeSkin(dir) {
-  selectedSkinIndex = (selectedSkinIndex + dir + SKIN_COUNT) % SKIN_COUNT;
-  updateSkinDots();
-  drawSkinPreview(selectedSkinIndex);
+// ============================
+//  FOLDERS — mini previews
+// ============================
+const folderMap = { personas:'folderPersonas', memes:'folderMemes', animales:'folderAnimales' };
+ 
+function buildFolders() {
+  for (const [cat, conf] of Object.entries(SKIN_CATEGORIES)) {
+    const container = document.getElementById(folderMap[cat]);
+    if (!container) continue;
+    const preview = conf.indices.slice(0, 9);
+    preview.forEach(idx => {
+      const cv = document.createElement('canvas');
+      cv.width = 22; cv.height = 22;
+      cv.className = 'folder-mini';
+      cv.id = `folderMini_${cat}_${idx}`;
+      drawSkinOnCanvas(cv, idx);
+      container.appendChild(cv);
+    });
+  }
+}
+buildFolders();
+ 
+// Refresh grid canvas when image loads
+const gridCanvases = {};
+function refreshGridCanvas(idx) {
+  const cv = document.getElementById(`gridCanvas_${idx}`);
+  if (cv) drawSkinOnCanvas(cv, idx);
+  // Also refresh folder mini
+  for (const cat of Object.keys(SKIN_CATEGORIES)) {
+    const mc = document.getElementById(`folderMini_${cat}_${idx}`);
+    if (mc) drawSkinOnCanvas(mc, idx);
+  }
+  const dc = document.getElementById('skinDetailCanvas');
+  if (dc && selectedDetailIdx === idx) drawSkinOnCanvas(dc, idx);
 }
  
+// ============================
+//  SKINS — pantalla categorías
+// ============================
 function openSkins() {
-  selectedSkinIndex = currentSkinIndex;
-  updateSkinDots();
-  drawSkinPreview(selectedSkinIndex);
   document.getElementById('skinsScreen').classList.add('open');
 }
- 
 function closeSkins() {
   document.getElementById('skinsScreen').classList.remove('open');
 }
  
-function chooseSkin() {
-  const idx    = selectedSkinIndex;
+// ============================
+//  SKINS — grid de categoría
+// ============================
+let currentCat = 'personas';
+ 
+function openSkinCat(cat) {
+  currentCat = cat;
+  const conf = SKIN_CATEGORIES[cat];
+  document.getElementById('catScreenTitle').textContent = conf.label;
+ 
+  const grid = document.getElementById('skinGrid');
+  grid.innerHTML = '';
+ 
+  conf.indices.forEach(idx => {
+    const item = document.createElement('div');
+    item.className = 'skin-grid-item';
+    item.onclick = () => { playBtn(); openSkinDetail(idx); };
+ 
+    const cv = document.createElement('canvas');
+    cv.width = 74; cv.height = 74;
+    cv.className = 'skin-grid-canvas' + (idx === currentSkinIndex ? ' is-active-skin' : '');
+    cv.id = `gridCanvas_${idx}`;
+    drawSkinOnCanvas(cv, idx);
+    gridCanvases[idx] = cv;
+ 
+    const nameEl = document.createElement('div');
+    nameEl.className = 'skin-grid-name';
+    nameEl.textContent = SKIN_NAMES[idx];
+ 
+    const isOwned = unlockedSkins.includes(idx);
+    if (!isOwned && SKIN_COSTS[idx] > 0) {
+      const lock = document.createElement('div');
+      lock.className = 'skin-lock-icon';
+      lock.textContent = '🔒';
+      item.appendChild(lock);
+    }
+ 
+    item.appendChild(cv);
+    item.appendChild(nameEl);
+    grid.appendChild(item);
+  });
+ 
+  document.getElementById('skinsCatScreen').classList.add('open');
+}
+ 
+function closeSkinCat() {
+  document.getElementById('skinsCatScreen').classList.remove('open');
+}
+ 
+// ============================
+//  SKINS — detail overlay
+// ============================
+function openSkinDetail(idx) {
+  selectedDetailIdx = idx;
   const isOwned   = unlockedSkins.includes(idx);
+  const isActive  = idx === currentSkinIndex;
   const cost      = SKIN_COSTS[idx];
   const canAfford = totalCoins >= cost;
  
-  // Si ya es la activa, no hacer nada
-  if (idx === currentSkinIndex && isOwned) { closeSkins(); return; }
+  const dc = document.getElementById('skinDetailCanvas');
+  drawSkinOnCanvas(dc, idx);
+  document.getElementById('skinDetailName').textContent = SKIN_NAMES[idx];
  
-  // Si no está desbloqueada: intentar comprar
+  const badge = document.getElementById('skinDetailBadge');
+  const btn   = document.getElementById('skinDetailBtn');
+  badge.className = 'skin-detail-badge';
+  btn.className   = 'btn-detail-action';
+ 
+  if (isActive) {
+    badge.className += ' active'; badge.textContent = '✔ SKIN ACTIVA';
+    btn.className += ' active';   btn.textContent   = '✔ SELECCIONADA';
+  } else if (isOwned) {
+    badge.className += ' owned'; badge.textContent = '✔ DESBLOQUEADA';
+    btn.className += ' select';  btn.textContent   = '✔ USAR ESTA SKIN';
+  } else if (cost === 0) {
+    badge.className += ' free'; badge.textContent = '¡GRATIS!';
+    btn.className += ' buy';    btn.textContent   = '✔ ELEGIR';
+  } else if (canAfford) {
+    badge.className += ' locked'; badge.textContent = `🪙 ${cost} monedas`;
+    btn.className += ' buy';      btn.textContent   = `🪙 COMPRAR`;
+  } else {
+    badge.className += ' locked'; badge.textContent = `🪙 ${cost} monedas`;
+    btn.className += ' cant';     btn.textContent   = '🔒 SIN MONEDAS';
+  }
+ 
+  document.getElementById('skinDetailOverlay').classList.add('open');
+}
+ 
+function closeSkinDetail() {
+  document.getElementById('skinDetailOverlay').classList.remove('open');
+}
+ 
+function confirmSkinDetail() {
+  const idx     = selectedDetailIdx;
+  const isOwned = unlockedSkins.includes(idx);
+  const cost    = SKIN_COSTS[idx];
+  const canAfford = totalCoins >= cost;
+ 
+  if (idx === currentSkinIndex && isOwned) { closeSkinDetail(); closeSkinCat(); closeSkins(); return; }
+ 
   if (!isOwned) {
-    if (!canAfford) return; // botón deshabilitado visualmente, doble seguro
-    // Descontar monedas y desbloquear
+    if (!canAfford) return;
     totalCoins -= cost;
     localStorage.setItem('chicheCoins', totalCoins);
     unlockedSkins.push(idx);
@@ -885,19 +1102,128 @@ function chooseSkin() {
     updateMenuCoinDisplay();
   }
  
-  // Seleccionar
   currentSkinIndex = idx;
   localStorage.setItem('chicheSkinIndex', currentSkinIndex);
-  drawMenuBird();      // actualizar mascota del menú
-  updateSkinChooseUI(idx);
+  drawMenuBird();
+  closeSkinDetail();
+  closeSkinCat();
   closeSkins();
 }
  
 // ============================
-//  MONEDAS (total acumulado)
+//  FONDOS
 // ============================
-let totalCoins = parseInt(localStorage.getItem('chicheCoins') || '0');
-let sessionCoins = 0; // monedas de esta partida
+const BG_COUNT = 5;
+const BG_NAMES = ['Cielo Azul','Atardecer','Noche Estrellada','Selva','Bajo el Mar'];
+const BG_COSTS = [0,150,150,150,150];
+const BG_CONFIGS = [
+  { top:'#87CEEB', bot:'#C9EEFF', cloud:'rgba(255,255,255,0.80)', gt:'#6abf5e', gb:'#c8a76e', stars:false, bubbles:false },
+  { top:'#c0522a', bot:'#FFD4A0', cloud:'rgba(255,190,130,0.70)', gt:'#8B5E3C', gb:'#6B3F1F', stars:false, bubbles:false },
+  { top:'#050518', bot:'#10105a', cloud:'rgba(80,80,200,0.30)',   gt:'#1a3a1a', gb:'#0f1f0f', stars:true,  bubbles:false },
+  { top:'#1a4d10', bot:'#3a8020', cloud:'rgba(160,255,160,0.50)', gt:'#2d6b1b', gb:'#1a4010', stars:false, bubbles:false },
+  { top:'#002966', bot:'#0055cc', cloud:'rgba(80,160,255,0.40)',  gt:'#1a6b4a', gb:'#0d3d28', stars:false, bubbles:true  },
+];
+ 
+let currentBgIndex  = parseInt(localStorage.getItem('chicheBgIndex') || '0');
+let selectedBgIndex = currentBgIndex;
+let unlockedBgs     = JSON.parse(localStorage.getItem('chicheUnlockedBgs') || '[0]');
+if (!unlockedBgs.includes(0)) unlockedBgs.push(0);
+function saveUnlockedBgs() { localStorage.setItem('chicheUnlockedBgs', JSON.stringify(unlockedBgs)); }
+ 
+// Construir puntos fondos
+const bgDotsEl = document.getElementById('bgDots');
+for (let i = 0; i < BG_COUNT; i++) {
+  const d = document.createElement('div');
+  d.className = 'skin-dot' + (i === selectedBgIndex ? ' active' : '');
+  bgDotsEl.appendChild(d);
+}
+function updateBgDots() {
+  bgDotsEl.querySelectorAll('.skin-dot').forEach((d,i) => d.classList.toggle('active', i === selectedBgIndex));
+}
+ 
+function drawBgPreview(idx) {
+  const cv = document.getElementById('bgPreviewCanvas');
+  const pctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const cfg = BG_CONFIGS[idx];
+  const g = pctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0, cfg.top); g.addColorStop(1, cfg.bot);
+  pctx.fillStyle = g; pctx.fillRect(0,0,W,H);
+  // Stars
+  if (cfg.stars) {
+    pctx.fillStyle = '#fff';
+    for (let s=0; s<30; s++) {
+      const sx = (s*47+s*13)%W, sy = (s*31+s*7)%(H*0.7);
+      pctx.beginPath(); pctx.arc(sx,sy,0.8,0,Math.PI*2); pctx.fill();
+    }
+  }
+  // Bubbles
+  if (cfg.bubbles) {
+    pctx.strokeStyle='rgba(200,230,255,0.5)'; pctx.lineWidth=1;
+    for (let b=0;b<8;b++) {
+      const bx=(b*23+10)%W, by=(b*19+15)%H, br=3+b%4;
+      pctx.beginPath(); pctx.arc(bx,by,br,0,Math.PI*2); pctx.stroke();
+    }
+  }
+  // Mini ground
+  pctx.fillStyle = cfg.gt; pctx.fillRect(0,H*0.82,W,H*0.08);
+  pctx.fillStyle = cfg.gb; pctx.fillRect(0,H*0.90,W,H*0.10);
+ 
+  document.getElementById('bgPreviewName').textContent = BG_NAMES[idx];
+ 
+  // Badge & button
+  const isOwned  = unlockedBgs.includes(idx);
+  const isActive = idx === currentBgIndex;
+  const cost     = BG_COSTS[idx];
+  const canAfford = totalCoins >= cost;
+  const badge = document.getElementById('bgStatusBadge');
+  const btn   = document.getElementById('btnChooseBg');
+  badge.className = 'skin-status-badge';
+  btn.className   = 'btn-choose';
+  if (isActive)        { badge.className+=' active'; badge.textContent='✔ ACTIVO';        btn.textContent='✔ SELECCIONADO'; btn.classList.add('is-active'); }
+  else if (isOwned)    { badge.className+=' owned';  badge.textContent='✔ DESBLOQUEADO'; btn.textContent='✔ ELEGIR'; }
+  else if (cost===0)   { badge.className+=' free';   badge.textContent='¡GRATIS!';        btn.textContent='✔ ELEGIR'; }
+  else if (canAfford)  { badge.className+=' locked'; badge.textContent=`🪙 ${cost} monedas`; btn.textContent=`🪙 COMPRAR`; }
+  else                 { badge.className+=' locked'; badge.textContent=`🪙 ${cost} monedas`; btn.textContent='🔒 SIN MONEDAS'; btn.classList.add('cant-buy'); }
+}
+ 
+function changeBg(dir) {
+  selectedBgIndex = (selectedBgIndex + dir + BG_COUNT) % BG_COUNT;
+  updateBgDots(); drawBgPreview(selectedBgIndex);
+}
+ 
+function openBgScreen() {
+  selectedBgIndex = currentBgIndex;
+  updateBgDots(); drawBgPreview(selectedBgIndex);
+  document.getElementById('bgScreen').classList.add('open');
+}
+function closeBgScreen() { document.getElementById('bgScreen').classList.remove('open'); }
+ 
+function chooseBg() {
+  const idx = selectedBgIndex;
+  const isOwned  = unlockedBgs.includes(idx);
+  const cost     = BG_COSTS[idx];
+  const canAfford = totalCoins >= cost;
+  if (idx === currentBgIndex) { closeBgScreen(); return; }
+  if (!isOwned) {
+    if (!canAfford) return;
+    totalCoins -= cost;
+    localStorage.setItem('chicheCoins', totalCoins);
+    unlockedBgs.push(idx);
+    saveUnlockedBgs();
+    updateMenuCoinDisplay();
+  }
+  currentBgIndex = idx;
+  localStorage.setItem('chicheBgIndex', currentBgIndex);
+  drawBgPreview(idx);
+  closeBgScreen();
+}
+ 
+// ============================
+//  MONEDAS
+// ============================
+let totalCoins   = parseInt(localStorage.getItem('chicheCoins') || '0');
+let sessionCoins = 0;
  
 function updateMenuCoinDisplay() {
   document.getElementById('menuCoinCount').textContent = totalCoins;
@@ -907,9 +1233,8 @@ updateMenuCoinDisplay();
 // ============================
 //  PATCH MODAL
 // ============================
-function openPatch() { document.getElementById('patchModal').classList.add('open'); }
+function openPatch()  { document.getElementById('patchModal').classList.add('open'); }
 function closePatch() { document.getElementById('patchModal').classList.remove('open'); }
- 
 document.getElementById('patchModal').addEventListener('touchstart', function(e) {
   if (e.target === this) { playBtn(); closePatch(); }
 }, { passive: true });
@@ -921,7 +1246,7 @@ document.getElementById('patchModal').addEventListener('touchmove', function(e) 
 }, { passive: true });
  
 // ============================
-//  CANVAS
+//  CANVAS / RESIZE
 // ============================
 const canvas       = document.getElementById('gameCanvas');
 const ctx          = canvas.getContext('2d');
@@ -947,36 +1272,30 @@ const GRAVITY    = () => canvas.height * 0.00055;
 const JUMP       = () => -canvas.height * 0.015;
 const PIPE_GAP   = () => canvas.height * 0.36;
 const PIPE_W     = () => canvas.width  * 0.13;
-const PIPE_SPEED = () => canvas.width * Math.min(0.0040 + Math.floor(score / 2) * 0.0001, 0.0075);
+const PIPE_SPEED = () => canvas.width  * Math.min(0.0040 + Math.floor(score / 2) * 0.0001, 0.0085);
 const GROUND_H   = () => canvas.height * 0.10;
 const BIRD_R     = () => Math.min(canvas.width, canvas.height) * 0.048;
-// Máxima diferencia de altura entre tubos consecutivos (para suavizar)
 const MAX_PIPE_DELTA = () => canvas.height * 0.22;
-// Espaciado fijo entre tubos (en píxeles)
-const PIPE_SPACING   = () => canvas.width * 0.35;
+const PIPE_SPACING   = () => canvas.width  * 0.35;
  
 // ============================
-//  ESTADO
+//  ESTADO DEL JUEGO
 // ============================
 let bird, pipes, coins, score, best, gameActive, animId, frameCount, groundX;
-let lastPipeTopH = null; // para limitar salto entre tubos
-let nextPipeX = 0;       // control de spawn por distancia, no por frames
- 
+let lastPipeTopH = null;
+let pipeCount    = 0;
 best = parseInt(localStorage.getItem('chicheBest') || '0');
  
 function initBird() {
-  bird = { x: canvas.width * 0.25, y: canvas.height * 0.42, vy: 0, angle: 0, wingFrame: 0 };
+  bird = { x: canvas.width*0.25, y: canvas.height*0.42, vy:0, angle:0, wingFrame:0 };
 }
- 
 function initGame() {
   initBird();
-  pipes = []; coins = []; score = 0; frameCount = 0; groundX = 0;
-  sessionCoins = 0;
-  lastPipeTopH = null;
-  nextPipeX = canvas.width + canvas.width * 0.5; // primera caña más adelante
-  gameActive = true;
-  scoreDisplay.textContent = '0';
-  hudCoinCount.textContent = '0';
+  pipes=[]; coins=[]; score=0; frameCount=0; groundX=0;
+  sessionCoins=0; lastPipeTopH=null; pipeCount=0;
+  gameActive=true;
+  scoreDisplay.textContent='0';
+  hudCoinCount.textContent='0';
   gameOverEl.classList.remove('show');
 }
  
@@ -984,28 +1303,22 @@ function initGame() {
 //  COUNTDOWN
 // ============================
 function startCountdown() {
-  menu.style.display = 'none';
-  gameWrap.style.display = 'block';
-  resize();
-  initGame();
-  gameActive = false;
- 
-  let count = 3;
-  cdNum.textContent = count;
+  menu.style.display='none';
+  gameWrap.style.display='block';
+  resize(); initGame(); gameActive=false;
+  let count=3;
+  cdNum.textContent=count;
   countdownEl.classList.add('show');
- 
   const iv = setInterval(() => {
     count--;
-    if (count === 0) {
+    if (count===0) {
       clearInterval(iv);
       countdownEl.classList.remove('show');
-      gameActive = true;
-      loop();
+      gameActive=true; loop();
     } else {
-      cdNum.textContent = count;
-      cdNum.style.animation = 'none';
-      void cdNum.offsetWidth;
-      cdNum.style.animation = 'popNum 0.8s ease';
+      cdNum.textContent=count;
+      cdNum.style.animation='none'; void cdNum.offsetWidth;
+      cdNum.style.animation='popNum 0.8s ease';
     }
   }, 900);
 }
@@ -1013,15 +1326,14 @@ function startCountdown() {
 function retryGame() {
   if (animId) cancelAnimationFrame(animId);
   gameOverEl.classList.remove('show');
-  initGame();
-  loop();
+  initGame(); loop();
 }
  
 function goMenu() {
   if (animId) cancelAnimationFrame(animId);
-  gameActive = false;
-  gameWrap.style.display = 'none';
-  menu.style.display = 'flex';
+  gameActive=false;
+  gameWrap.style.display='none';
+  menu.style.display='flex';
   updateMenuCoinDisplay();
 }
  
@@ -1030,205 +1342,184 @@ function goMenu() {
 // ============================
 function flap() {
   if (!gameActive) return;
-  bird.vy = JUMP();
-  playFlap();
+  bird.vy = JUMP(); playFlap();
 }
 canvas.addEventListener('click', flap);
-canvas.addEventListener('touchstart', e => { e.preventDefault(); flap(); }, { passive: false });
-document.addEventListener('keydown', e => { if (e.code === 'Space') flap(); });
+canvas.addEventListener('touchstart', e => { e.preventDefault(); flap(); }, { passive:false });
+document.addEventListener('keydown', e => { if (e.code==='Space') flap(); });
  
 // ============================
-//  CAÑERÍAS — generación equilibrada
+//  CAÑERÍAS
 // ============================
-let pipeCount = 0; // para alternar monedas
- 
 function addPipe(x) {
-  const gap  = PIPE_GAP(), gh = GROUND_H();
-  // Zona segura: mínimo/máximo más conservador
-  const minTop = canvas.height * 0.15;
-  const maxTop = canvas.height - gh - gap - canvas.height * 0.12;
- 
+  const gap=PIPE_GAP(), gh=GROUND_H();
+  const minTop=canvas.height*0.15;
+  const maxTop=canvas.height-gh-gap-canvas.height*0.12;
   let topH;
-  if (lastPipeTopH === null) {
-    // Primera caña: posición central
-    topH = minTop + (maxTop - minTop) * 0.5 + (Math.random() - 0.5) * (maxTop - minTop) * 0.4;
+  if (lastPipeTopH===null) {
+    topH=minTop+(maxTop-minTop)*0.5+(Math.random()-0.5)*(maxTop-minTop)*0.4;
   } else {
-    // Limitar delta respecto al tubo anterior
-    const delta = MAX_PIPE_DELTA();
-    const lo = Math.max(minTop, lastPipeTopH - delta);
-    const hi = Math.min(maxTop, lastPipeTopH + delta);
-    topH = lo + Math.random() * (hi - lo);
+    const delta=MAX_PIPE_DELTA();
+    const lo=Math.max(minTop,lastPipeTopH-delta);
+    const hi=Math.min(maxTop,lastPipeTopH+delta);
+    topH=lo+Math.random()*(hi-lo);
   }
-  lastPipeTopH = topH;
- 
-  // Agregar moneda solo en tubos pares (uno sí, uno no)
-  const hasCoin = (pipeCount % 2 === 0);
+  lastPipeTopH=topH;
+  const hasCoin=(pipeCount%2===0);
   pipeCount++;
- 
-  pipes.push({ x, topH, scored: false });
- 
+  pipes.push({x, topH, scored:false});
   if (hasCoin) {
-    // Moneda en el centro del gap, alineada con el tubo
-    const coinY = topH + gap / 2;
-    const coinX = x + PIPE_W() / 2;
-    coins.push({ x: coinX, y: coinY, collected: false, anim: 0 });
+    coins.push({x:x+PIPE_W()/2, y:topH+gap/2, collected:false, anim:0});
   }
 }
  
 // ============================
-//  DIBUJO
+//  DIBUJO DEL JUEGO
 // ============================
 function drawSky() {
-  const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  g.addColorStop(0, '#87CEEB'); g.addColorStop(1, '#C9EEFF');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const cfg = BG_CONFIGS[currentBgIndex];
+  const g = ctx.createLinearGradient(0,0,0,canvas.height);
+  g.addColorStop(0, cfg.top); g.addColorStop(1, cfg.bot);
+  ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+  if (cfg.stars) {
+    ctx.fillStyle='rgba(255,255,255,0.9)';
+    for (let s=0;s<60;s++) {
+      const sx=(s*137.5)%canvas.width;
+      const sy=(s*83.2)%(canvas.height*0.7);
+      const sr=0.5+Math.sin(s*2.1+frameCount*0.02)*0.5;
+      ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2); ctx.fill();
+    }
+  }
+  if (cfg.bubbles) {
+    ctx.strokeStyle='rgba(200,230,255,0.4)'; ctx.lineWidth=2;
+    for (let b=0;b<10;b++) {
+      const bx=(b*113+frameCount*0.3*(b%2?1:-1))%canvas.width;
+      const by=((b*97+canvas.height-frameCount*(0.5+b*0.1))%canvas.height+canvas.height)%canvas.height;
+      ctx.beginPath(); ctx.arc(bx,by,4+b%5,0,Math.PI*2); ctx.stroke();
+    }
+  }
 }
  
 function drawCloud(x, y, sc) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
-  ctx.fillStyle = 'rgba(255,255,255,0.80)';
-  ctx.beginPath(); ctx.ellipse(0, 0, 40, 18, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(-14, -14, 20, 20, 0, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(12, -10, 16, 16, 0, 0, Math.PI*2); ctx.fill();
+  const cfg = BG_CONFIGS[currentBgIndex];
+  ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
+  ctx.fillStyle = cfg.cloud;
+  ctx.beginPath(); ctx.ellipse(0,0,40,18,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-14,-14,20,20,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(12,-10,16,16,0,0,Math.PI*2); ctx.fill();
   ctx.restore();
 }
  
 function drawGround() {
-  const gh = GROUND_H(), y = canvas.height - gh;
-  ctx.fillStyle = '#c8a76e'; ctx.fillRect(0, y, canvas.width, gh);
-  ctx.fillStyle = '#6abf5e'; ctx.fillRect(0, y, canvas.width, gh * 0.22);
-  ctx.fillStyle = '#b8975e';
-  const segW = canvas.width * 0.12;
-  for (let i = 0; i < Math.ceil(canvas.width / segW) + 2; i++) {
-    const sx = ((groundX + i * segW) % (canvas.width + segW)) - segW;
-    ctx.fillRect(sx, y + gh * 0.22, 2, gh * 0.78);
+  const cfg = BG_CONFIGS[currentBgIndex];
+  const gh=GROUND_H(), y=canvas.height-gh;
+  ctx.fillStyle=cfg.gb; ctx.fillRect(0,y,canvas.width,gh);
+  ctx.fillStyle=cfg.gt; ctx.fillRect(0,y,canvas.width,gh*0.22);
+  ctx.fillStyle='rgba(0,0,0,0.12)';
+  const segW=canvas.width*0.12;
+  for (let i=0;i<Math.ceil(canvas.width/segW)+2;i++) {
+    const sx=((groundX+i*segW)%(canvas.width+segW))-segW;
+    ctx.fillRect(sx,y+gh*0.22,2,gh*0.78);
   }
 }
  
 function drawPipe(x, topH) {
-  const pw = PIPE_W(), gap = PIPE_GAP(), gh = GROUND_H();
-  const groundY = canvas.height - gh;
-  const capH = Math.max(18, canvas.height * 0.04), capX = pw * 0.1;
-  const gT = ctx.createLinearGradient(x, 0, x + pw, 0);
-  gT.addColorStop(0, '#43a047'); gT.addColorStop(0.4, '#66bb6a'); gT.addColorStop(1, '#2e7d32');
-  const gC = ctx.createLinearGradient(x - capX, 0, x + pw + capX, 0);
-  gC.addColorStop(0, '#388e3c'); gC.addColorStop(0.4, '#4caf50'); gC.addColorStop(1, '#1b5e20');
-  ctx.fillStyle = gT; ctx.fillRect(x, 0, pw, topH);
-  ctx.fillStyle = gC; ctx.fillRect(x - capX, topH - capH, pw + capX * 2, capH);
-  const botY = topH + gap;
-  ctx.fillStyle = gT; ctx.fillRect(x, botY, pw, groundY - botY);
-  ctx.fillStyle = gC; ctx.fillRect(x - capX, botY, pw + capX * 2, capH);
+  const pw=PIPE_W(),gap=PIPE_GAP(),gh=GROUND_H();
+  const groundY=canvas.height-gh;
+  const capH=Math.max(18,canvas.height*0.04), capX=pw*0.1;
+  const gT=ctx.createLinearGradient(x,0,x+pw,0);
+  gT.addColorStop(0,'#43a047'); gT.addColorStop(0.4,'#66bb6a'); gT.addColorStop(1,'#2e7d32');
+  const gC=ctx.createLinearGradient(x-capX,0,x+pw+capX,0);
+  gC.addColorStop(0,'#388e3c'); gC.addColorStop(0.4,'#4caf50'); gC.addColorStop(1,'#1b5e20');
+  ctx.fillStyle=gT; ctx.fillRect(x,0,pw,topH);
+  ctx.fillStyle=gC; ctx.fillRect(x-capX,topH-capH,pw+capX*2,capH);
+  const botY=topH+gap;
+  ctx.fillStyle=gT; ctx.fillRect(x,botY,pw,groundY-botY);
+  ctx.fillStyle=gC; ctx.fillRect(x-capX,botY,pw+capX*2,capH);
 }
  
 function drawCoin(coin) {
-  const r = Math.min(canvas.width, canvas.height) * 0.028;
-  coin.anim = (coin.anim || 0) + 0.07;
-  const bobY = coin.y + Math.sin(coin.anim) * r * 0.4;
- 
-  // Sombra
+  const r=Math.min(canvas.width,canvas.height)*0.028;
+  coin.anim=(coin.anim||0)+0.07;
+  const bobY=coin.y+Math.sin(coin.anim)*r*0.4;
   ctx.save();
-  ctx.beginPath();
-  ctx.ellipse(coin.x, bobY + r * 1.1, r * 0.7, r * 0.2, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(0,0,0,0.15)';
-  ctx.fill();
- 
-  // Cuerpo moneda
-  const gCoin = ctx.createRadialGradient(coin.x - r*0.25, bobY - r*0.3, r*0.1, coin.x, bobY, r);
-  gCoin.addColorStop(0, '#FFE97A');
-  gCoin.addColorStop(0.5, '#F4C430');
-  gCoin.addColorStop(1, '#c8860a');
-  ctx.beginPath(); ctx.arc(coin.x, bobY, r, 0, Math.PI * 2);
-  ctx.fillStyle = gCoin; ctx.fill();
- 
-  // Borde
-  ctx.strokeStyle = '#B8750A'; ctx.lineWidth = r * 0.12;
-  ctx.stroke();
- 
-  // Símbolo $ centrado
-  ctx.fillStyle = '#fff';
-  ctx.font = `bold ${Math.round(r * 1.1)}px Nunito, sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('$', coin.x, bobY);
- 
+  ctx.beginPath(); ctx.ellipse(coin.x,bobY+r*1.1,r*0.7,r*0.2,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(0,0,0,0.15)'; ctx.fill();
+  const gCoin=ctx.createRadialGradient(coin.x-r*.25,bobY-r*.3,r*.1,coin.x,bobY,r);
+  gCoin.addColorStop(0,'#FFE97A'); gCoin.addColorStop(0.5,'#F4C430'); gCoin.addColorStop(1,'#c8860a');
+  ctx.beginPath(); ctx.arc(coin.x,bobY,r,0,Math.PI*2);
+  ctx.fillStyle=gCoin; ctx.fill();
+  ctx.strokeStyle='#B8750A'; ctx.lineWidth=r*0.12; ctx.stroke();
+  ctx.fillStyle='#fff';
+  ctx.font=`bold ${Math.round(r*1.1)}px Nunito, sans-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('$',coin.x,bobY);
   ctx.restore();
 }
  
 function drawBird() {
-  const r = BIRD_R();
-  const colors = SKIN_COLORS[currentSkinIndex];
-  const img = skinImages[currentSkinIndex];
-  ctx.save(); ctx.translate(bird.x, bird.y);
-  ctx.rotate(Math.max(-0.4, Math.min(Math.PI / 2.2, bird.angle)));
- 
-  if (img && img.complete && img.naturalWidth > 0) {
-    // Dibujar skin imagen circular
-    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
-    ctx.drawImage(img, -r, -r, r * 2, r * 2);
+  const r=BIRD_R();
+  const colors=SKIN_COLORS[currentSkinIndex];
+  const img=skinImages[currentSkinIndex];
+  ctx.save(); ctx.translate(bird.x,bird.y);
+  ctx.rotate(Math.max(-0.4,Math.min(Math.PI/2.2,bird.angle)));
+  if (img && img.complete && img.naturalWidth>0) {
+    ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.clip();
+    ctx.drawImage(img,-r,-r,r*2,r*2);
   } else {
-    // Pájaro dibujado con color de skin
-    const wingOff = Math.sin(bird.wingFrame * 0.28) * r * 0.4;
-    // Ala (versión más oscura del color)
-    ctx.fillStyle = shadeColor(colors.body, -15);
-    ctx.beginPath(); ctx.ellipse(-r * 0.3, wingOff, r * 0.58, r * 0.28, -0.3, 0, Math.PI*2); ctx.fill();
-    // Cuerpo
-    ctx.fillStyle = colors.body;
-    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.85, 0, 0, Math.PI*2); ctx.fill();
-    // Panza
-    ctx.fillStyle = colors.belly;
-    ctx.beginPath(); ctx.ellipse(r * 0.1, r * 0.2, r * 0.55, r * 0.42, 0, 0, Math.PI*2); ctx.fill();
-    // Ojo blanco
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(r * 0.38, -r * 0.25, r * 0.32, 0, Math.PI*2); ctx.fill();
-    // Pupila
-    ctx.fillStyle = colors.eye;
-    ctx.beginPath(); ctx.arc(r * 0.48, -r * 0.28, r * 0.17, 0, Math.PI*2); ctx.fill();
-    // Brillo
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(r * 0.53, -r * 0.34, r * 0.07, 0, Math.PI*2); ctx.fill();
-    // Pico
-    ctx.fillStyle = '#FF8C00';
+    const wingOff=Math.sin(bird.wingFrame*0.28)*r*0.4;
+    ctx.fillStyle=shadeColor(colors.body,-15);
+    ctx.beginPath(); ctx.ellipse(-r*.3,wingOff,r*.58,r*.28,-0.3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=colors.body;
+    ctx.beginPath(); ctx.ellipse(0,0,r,r*.85,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=colors.belly;
+    ctx.beginPath(); ctx.ellipse(r*.1,r*.2,r*.55,r*.42,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(r*.38,-r*.25,r*.32,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=colors.eye;
+    ctx.beginPath(); ctx.arc(r*.48,-r*.28,r*.17,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(r*.53,-r*.34,r*.07,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#FF8C00';
     ctx.beginPath();
-    ctx.moveTo(r * 0.6, -r * 0.1); ctx.lineTo(r * 1.15, -r * 0.22); ctx.lineTo(r * 0.6, r * 0.1);
+    ctx.moveTo(r*.6,-r*.1); ctx.lineTo(r*1.15,-r*.22); ctx.lineTo(r*.6,r*.1);
     ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 }
  
-// Helper: oscurecer color hex
 function shadeColor(hex, pct) {
-  const num = parseInt(hex.replace('#',''), 16);
-  const r = Math.min(255, Math.max(0, (num>>16) + pct));
-  const g = Math.min(255, Math.max(0, ((num>>8)&0xff) + pct));
-  const b = Math.min(255, Math.max(0, (num&0xff) + pct));
-  return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+  const num=parseInt(hex.replace('#',''),16);
+  const r=Math.min(255,Math.max(0,(num>>16)+pct));
+  const g=Math.min(255,Math.max(0,((num>>8)&0xff)+pct));
+  const b=Math.min(255,Math.max(0,(num&0xff)+pct));
+  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
  
 // ============================
-//  COLISIÓN
+//  COLISIÓN Y MONEDAS
 // ============================
 function checkCollision() {
-  const r = BIRD_R() * 0.72, groundY = canvas.height - GROUND_H();
-  if (bird.y + r >= groundY || bird.y - r <= 0) return true;
+  const r=BIRD_R()*0.72, groundY=canvas.height-GROUND_H();
+  if (bird.y+r>=groundY||bird.y-r<=0) return true;
   for (const p of pipes) {
-    const pw = PIPE_W(), gap = PIPE_GAP();
-    if (bird.x + r > p.x && bird.x - r < p.x + pw)
-      if (bird.y - r < p.topH || bird.y + r > p.topH + gap) return true;
+    const pw=PIPE_W(),gap=PIPE_GAP();
+    if (bird.x+r>p.x&&bird.x-r<p.x+pw)
+      if (bird.y-r<p.topH||bird.y+r>p.topH+gap) return true;
   }
   return false;
 }
  
 function checkCoinCollect() {
-  const r = BIRD_R();
-  const cr = Math.min(canvas.width, canvas.height) * 0.032;
+  const r=BIRD_R();
+  const cr=Math.min(canvas.width,canvas.height)*0.032;
   for (const c of coins) {
     if (c.collected) continue;
-    const dx = bird.x - c.x, dy = bird.y - c.y;
-    if (Math.sqrt(dx*dx + dy*dy) < r + cr) {
-      c.collected = true;
-      sessionCoins++;
-      totalCoins++;
-      localStorage.setItem('chicheCoins', totalCoins);
-      hudCoinCount.textContent = sessionCoins;
+    const dx=bird.x-c.x, dy=bird.y-c.y;
+    if (Math.sqrt(dx*dx+dy*dy)<r+cr) {
+      c.collected=true; sessionCoins++; totalCoins++;
+      localStorage.setItem('chicheCoins',totalCoins);
+      hudCoinCount.textContent=sessionCoins;
       playCoin();
     }
   }
@@ -1239,56 +1530,41 @@ function checkCoinCollect() {
 // ============================
 function update() {
   frameCount++;
-  bird.vy += GRAVITY(); bird.y += bird.vy;
-  bird.angle = bird.vy * 0.07; bird.wingFrame++;
-  groundX = (groundX - PIPE_SPEED()) % (canvas.width * 0.12);
- 
-  const spd = PIPE_SPEED();
- 
-  // Spawn de tubos por distancia (más uniforme)
-  // Chequear si el tubo más a la derecha ya está suficientemente adentro
-  const lastPipe = pipes.length > 0 ? pipes[pipes.length - 1] : null;
-  if (!lastPipe || lastPipe.x < canvas.width - PIPE_SPACING()) {
-    addPipe(canvas.width + PIPE_W() + 5);
-  }
- 
-  // Mover tubos
+  bird.vy+=GRAVITY(); bird.y+=bird.vy;
+  bird.angle=bird.vy*0.07; bird.wingFrame++;
+  groundX=(groundX-PIPE_SPEED())%(canvas.width*0.12);
+  const spd=PIPE_SPEED();
+  const lastPipe=pipes.length>0?pipes[pipes.length-1]:null;
+  if (!lastPipe||lastPipe.x<canvas.width-PIPE_SPACING()) addPipe(canvas.width+PIPE_W()+5);
   for (const p of pipes) {
-    p.x -= spd;
-    if (!p.scored && p.x + PIPE_W() < bird.x) {
-      p.scored = true; score++;
-      scoreDisplay.textContent = score;
-      playPoint();
+    p.x-=spd;
+    if (!p.scored&&p.x+PIPE_W()<bird.x) {
+      p.scored=true; score++;
+      scoreDisplay.textContent=score; playPoint();
     }
   }
-  pipes = pipes.filter(p => p.x > -PIPE_W() - 20);
- 
-  // Mover y filtrar monedas
-  for (const c of coins) { c.x -= spd; }
-  coins = coins.filter(c => c.x > -50);
- 
-  // Recolección de monedas
+  pipes=pipes.filter(p=>p.x>-PIPE_W()-20);
+  for (const c of coins) c.x-=spd;
+  coins=coins.filter(c=>c.x>-50);
   checkCoinCollect();
- 
   if (checkCollision()) {
-    gameActive = false;
-    playDie();
-    if (score > best) { best = score; localStorage.setItem('chicheBest', best); }
-    document.getElementById('finalScore').textContent = score;
-    document.getElementById('bestScore').textContent  = best;
-    document.getElementById('finalCoins').textContent = sessionCoins;
+    gameActive=false; playDie();
+    if (score>best) { best=score; localStorage.setItem('chicheBest',best); }
+    document.getElementById('finalScore').textContent=score;
+    document.getElementById('bestScore').textContent=best;
+    document.getElementById('finalCoins').textContent=sessionCoins;
     gameOverEl.classList.add('show');
   }
 }
  
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   drawSky();
-  drawCloud(canvas.width * 0.12, canvas.height * 0.10, canvas.width / 480);
-  drawCloud(canvas.width * 0.55, canvas.height * 0.07, canvas.width / 620);
-  drawCloud(canvas.width * 0.80, canvas.height * 0.18, canvas.width / 700);
-  drawCloud(canvas.width * 0.35, canvas.height * 0.30, canvas.width / 800);
-  for (const p of pipes) drawPipe(p.x, p.topH);
+  drawCloud(canvas.width*0.12,canvas.height*0.10,canvas.width/480);
+  drawCloud(canvas.width*0.55,canvas.height*0.07,canvas.width/620);
+  drawCloud(canvas.width*0.80,canvas.height*0.18,canvas.width/700);
+  drawCloud(canvas.width*0.35,canvas.height*0.30,canvas.width/800);
+  for (const p of pipes) drawPipe(p.x,p.topH);
   for (const c of coins) if (!c.collected) drawCoin(c);
   drawBird(); drawGround();
 }
@@ -1296,8 +1572,11 @@ function draw() {
 function loop() {
   if (!gameActive) return;
   update(); draw();
-  animId = requestAnimationFrame(loop);
+  animId=requestAnimationFrame(loop);
 }
+ 
+// Init bg preview dots
+updateBgDots();
 </script>
 </body>
 </html>
