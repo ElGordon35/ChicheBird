@@ -32,9 +32,15 @@
  
 /* Permitir scroll en zonas específicas */
 .patch-box, .patch-box *,
-.skin-grid-scroll, .skin-grid-scroll * {
+.skin-grid-scroll, .skin-grid-scroll *,
+#codeModal input, #codeModal * {
   touch-action: pan-y !important;
   -webkit-overflow-scrolling: touch;
+}
+#codeInput {
+  touch-action: auto !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
  
 body {
@@ -170,6 +176,60 @@ body {
 .btn-patch:active { transform: scale(0.96); }
 .btn-patch:hover { background: #e8f6ff; }
  
+/* Botón secreto 🤫 */
+.btn-secret {
+  position: absolute; top: 14px; left: 162px;
+  background: rgba(255,255,255,0.88); border: 2px solid #2a7faa;
+  border-radius: 8px; padding: 7px 10px; cursor: pointer;
+  font-size: 17px; line-height: 1;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: background 0.15s, transform 0.1s; z-index: 200;
+}
+.btn-secret:active { transform: scale(0.94); }
+ 
+/* Modal código secreto */
+#codeModal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,20,50,0.65); z-index: 400;
+  align-items: center; justify-content: center;
+}
+#codeModal.open { display: flex; }
+.code-box {
+  background: #e8f6ff; border: 3px solid #2a7faa;
+  border-radius: 20px; padding: 30px 22px 22px;
+  width: 82%; max-width: 290px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3); position: relative;
+}
+.code-close {
+  position: absolute; top: 10px; right: 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px;
+  color: #2a7faa; background: none; border: none; cursor: pointer;
+}
+#codeInput {
+  width: 100%; padding: 13px 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 16px;
+  border: 2px solid #5BC8F5; border-radius: 10px;
+  background: #fff; color: #1a3a4a; outline: none; text-align: center;
+  touch-action: auto !important;
+  -webkit-user-select: text !important; user-select: text !important;
+}
+#codeInput:focus { border-color: #2a7faa; }
+#codeFeedback {
+  font-family: 'Press Start 2P', monospace; font-size: 8.5px;
+  text-align: center; min-height: 20px; line-height: 1.6;
+}
+.code-feedback-ok  { color: #2e9b7e; }
+.code-feedback-err { color: #c0392b; }
+.btn-code-ok {
+  font-family: 'Press Start 2P', monospace; font-size: 11px;
+  background: #FFD700; color: #1a3a4a;
+  border: none; border-radius: 10px; padding: 13px 0;
+  cursor: pointer; box-shadow: 0 4px 0 #B8860B;
+  width: 100%; transition: transform 0.08s;
+}
+.btn-code-ok:active { transform: translateY(2px); box-shadow: 0 2px 0 #B8860B; }
+ 
 .btn-ig {
   position: absolute; top: 14px; right: 14px;
   background: rgba(255,255,255,0.88); border: 2px solid #C13584;
@@ -181,6 +241,19 @@ body {
 .btn-ig:active { transform: scale(0.96); }
 .btn-ig svg { width: 20px; height: 20px; }
 .btn-ig span { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px; color: #C13584; }
+ 
+/* Botón música */
+.btn-music {
+  position: absolute; top: 56px; right: 14px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 11px;
+  background: rgba(255,255,255,0.88); color: #2a7faa;
+  border: 2px solid #2a7faa; border-radius: 8px;
+  padding: 6px 10px; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  transition: background 0.15s, transform 0.1s; z-index: 200;
+  white-space: nowrap;
+}
+.btn-music:active { transform: scale(0.96); background: #e8f6ff; }
  
 /* ===================== PANTALLA BASE SKINS/FONDOS ===================== */
 .full-screen {
@@ -564,6 +637,10 @@ body {
 <audio id="snd-coin"    src="sounds/coin.mp3"    preload="auto"></audio>
 <audio id="snd-die"     src="sounds/die.mp3"     preload="auto"></audio>
 <audio id="snd-ambient" src="sounds/ambient.mp3" preload="auto" loop></audio>
+<audio id="snd-music1"  src="sounds/music1.mp3"  preload="auto" loop></audio>
+<audio id="snd-music2"  src="sounds/music2.mp3"  preload="auto" loop></audio>
+<audio id="snd-music3"  src="sounds/music3.mp3"  preload="auto" loop></audio>
+<audio id="snd-music4"  src="sounds/music4.mp3"  preload="auto" loop></audio>
  
 <!-- ============ MENU ============ -->
 <div id="menu">
@@ -572,6 +649,7 @@ body {
   <div class="cloud c3"></div>
  
   <button class="btn-patch" onclick="playBtn(); openPatch()">📋 Notas de parche</button>
+  <button class="btn-secret" onclick="openCodeModal()">🤫</button>
  
   <a class="btn-ig" href="https://www.instagram.com/benjjagordon_/" target="_blank" rel="noopener" onclick="playBtn()">
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -590,6 +668,7 @@ body {
     </svg>
     <span>@benjjagordon_</span>
   </a>
+  <button class="btn-music" id="btnMusic" onclick="cycleMusic()">🎵 Música</button>
  
   <div class="menu-title">CHICHE<br>BIRD</div>
   <canvas id="menuBirdCanvas" class="bird-mascot" width="90" height="90"></canvas>
@@ -691,10 +770,33 @@ body {
   <button class="btn-back" onclick="playBtn(); closeBgScreen()">← VOLVER</button>
 </div>
  
+<!-- ============ CÓDIGO SECRETO ============ -->
+<div id="codeModal">
+  <div class="code-box">
+    <button class="code-close" onclick="closeCodeModal()">✕</button>
+    <input type="text" id="codeInput"
+           autocomplete="off" autocorrect="off"
+           autocapitalize="off" spellcheck="false"
+           placeholder="••••••••••••">
+    <div id="codeFeedback"></div>
+    <button class="btn-code-ok" onclick="submitCode()">OK</button>
+  </div>
+</div>
+ 
 <!-- ============ PATCH NOTES ============ -->
 <div id="patchModal">
   <div class="patch-box">
     <h2>📋 NOTAS DE<br>PARCHE</h2>
+ 
+    <div class="patch-entry">
+      <div class="patch-version">v1.0.8 — Sistema de música</div>
+      <ul>
+        <li>Agregado botón "Música" debajo del Instagram que cicla entre 5 canciones (ambient + music1 a music4).</li>
+        <li>La canción seleccionada se guarda entre sesiones.</li>
+        <li>El botón de silenciar sigue funcionando y silencia todo incluyendo la música.</li>
+        <li>Al desactivar el mute, retoma la canción que estaba sonando.</li>
+      </ul>
+    </div>
  
     <div class="patch-entry">
       <div class="patch-version">v1.0.7 — Nuevo menú skins, fondos y mute</div>
@@ -805,9 +907,67 @@ function toggleMute() {
   isMuted = !isMuted;
   localStorage.setItem('chicheMuted', isMuted ? '1' : '0');
   applyMute();
-  if (!isMuted && ambientStarted) startAmbient();
+  if (!isMuted && ambientStarted) startCurrentTrack();
 }
 applyMute();
+ 
+// ============================
+//  CÓDIGO SECRETO
+// ============================
+const SECRET_CODES = {
+  'chichearmy50':   50,
+  'chichearmy100':  100,
+  'chichearmy250':  250,
+  'chichearmy500':  500,
+  'chichearmy4life':1000,
+  '2947':           10000,
+};
+ 
+function openCodeModal() {
+  const input = document.getElementById('codeInput');
+  const fb    = document.getElementById('codeFeedback');
+  input.value = '';
+  fb.textContent = '';
+  fb.className = '';
+  document.getElementById('codeModal').classList.add('open');
+  // pequeño delay para que el teclado abra bien en mobile
+  setTimeout(() => input.focus(), 120);
+}
+ 
+function closeCodeModal() {
+  document.getElementById('codeModal').classList.remove('open');
+}
+ 
+function submitCode() {
+  const input  = document.getElementById('codeInput');
+  const fb     = document.getElementById('codeFeedback');
+  const code   = input.value.trim().toLowerCase();
+  const reward = SECRET_CODES[code];
+ 
+  if (!reward) {
+    fb.textContent = '✕ código inválido';
+    fb.className   = 'code-feedback-err';
+    return;
+  }
+ 
+  // Aplicar recompensa
+  totalCoins += reward;
+  localStorage.setItem('chicheCoins', totalCoins);
+  updateMenuCoinDisplay();
+ 
+  fb.textContent = `+${reward} 🪙`;
+  fb.className   = 'code-feedback-ok';
+  input.value    = '';
+}
+ 
+// Cerrar modal al tocar el fondo
+document.getElementById('codeModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCodeModal();
+});
+// Enviar con Enter
+document.getElementById('codeInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') { e.preventDefault(); submitCode(); }
+});
  
 // ============================
 //  SONIDOS
@@ -838,12 +998,63 @@ function startAmbient() {
   try { sndAmbient.volume = 0.25; sndAmbient.play().catch(() => {}); } catch(e) {}
 }
  
+// ============================
+//  MÚSICA — ciclo de tracks
+// ============================
+const MUSIC_TRACKS = [
+  { id: 'snd-ambient', label: '🎵 Música 1' },
+  { id: 'snd-music1',  label: '🎵 Música 2' },
+  { id: 'snd-music2',  label: '🎵 Música 3' },
+  { id: 'snd-music3',  label: '🎵 Música 4' },
+  { id: 'snd-music4',  label: '🎵 Música 5' },
+];
+let currentMusicIdx = parseInt(localStorage.getItem('chicheMusicIdx') || '0');
+ 
+function stopAllMusic() {
+  MUSIC_TRACKS.forEach(t => {
+    const el = document.getElementById(t.id);
+    if (el) { try { el.pause(); el.currentTime = 0; } catch(e) {} }
+  });
+}
+ 
+function playCurrentMusic() {
+  if (isMuted) return;
+  const track = MUSIC_TRACKS[currentMusicIdx];
+  const el = document.getElementById(track.id);
+  if (!el) return;
+  try { el.volume = 0.25; el.play().catch(() => {}); } catch(e) {}
+}
+ 
+function updateMusicBtn() {
+  const btn = document.getElementById('btnMusic');
+  if (btn) btn.textContent = MUSIC_TRACKS[currentMusicIdx].label;
+}
+ 
+function cycleMusic() {
+  playBtn();
+  stopAllMusic();
+  currentMusicIdx = (currentMusicIdx + 1) % MUSIC_TRACKS.length;
+  localStorage.setItem('chicheMusicIdx', currentMusicIdx);
+  updateMusicBtn();
+  ambientStarted = true;
+  playCurrentMusic();
+}
+ 
+// Sobreescribir startAmbient para usar el track guardado
+function startCurrentTrack() {
+  stopAllMusic();
+  playCurrentMusic();
+}
+ 
+// Inicializar label del botón
+updateMusicBtn();
+ 
 let ambientStarted = false;
 document.addEventListener('touchstart', () => {
-  if (!ambientStarted) { ambientStarted = true; startAmbient(); }
+  if (!ambientStarted) { ambientStarted = true; startCurrentTrack(); }
 }, { once: false, passive: true });
 document.addEventListener('click', () => {
-  if (!ambientStarted) { ambientStarted = true; startAmbient(); }
+  if (!ambientStarted) { ambientStarted = true; startCurrentTrack(); }
 }, { once: false });
  
 // ============================
@@ -1580,4 +1791,3 @@ updateBgDots();
 </script>
 </body>
 </html>
- 
