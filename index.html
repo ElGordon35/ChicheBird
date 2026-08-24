@@ -614,23 +614,6 @@ body {
 <body>
  
 <!-- ============ SONIDOS ============ -->
-<!--
-  sounds/btn.mp3 / sounds/flap.mp3 / sounds/point.mp3 / sounds/coin.mp3 / sounds/die.mp3 / sounds/ambient.mp3
- 
-  skins/skin1.png  — Pajarito          skins/skin2.png  — Albion
-  skins/skin3.png  — Sonic Realista    skins/skin4.png  — Tung Tung Tung Sahur
-  skins/skin5.png  — Skin 67           skins/skin6.png  — Pajarito Gordito
-  skins/skin7.png  — Pintos El Alfa    skins/skin8.png  — luabecco
-  skins/skin9.png  — IvanaBanana       skins/skin10.png — Polloniña
-  skins/skin11.png — Vauti             skins/skin12.png — Admin
-  skins/skin13.png — La Virgoneta      skins/skin14.png — Marcos Vagabund
-  skins/skin15.png — Chiche Pequeño    skins/skin16.png — Tristan
-  skins/skin17.png — Pepo y Admin      skins/skin18.png — Chiche Bomba
-  skins/skin19.png — Emii              skins/skin20.png — Admin x Mate Ivana
-  skins/skin21.png — Pintos y Admin
- 
-  backgrounds/bg2.png...bg5.png — fondos opcionales (150 monedas c/u)
--->
 <audio id="snd-btn"     src="sounds/btn.mp3"     preload="auto"></audio>
 <audio id="snd-flap"    src="sounds/flap.mp3"    preload="auto"></audio>
 <audio id="snd-point"   src="sounds/point.mp3"   preload="auto"></audio>
@@ -707,7 +690,7 @@ body {
       <div class="skin-folder-grid" id="folderMemes"></div>
       <div class="skin-folder-info">
         <span class="skin-folder-label">😂 Memes</span>
-        <span class="skin-folder-count">5 skins</span>
+        <span class="skin-folder-count">10 skins</span>
       </div>
       <span class="skin-folder-arrow">›</span>
     </div>
@@ -788,6 +771,16 @@ body {
   <div class="patch-box">
     <h2>📋 NOTAS DE<br>PARCHE</h2>
  
+    <div class="patch-entry">
+      <div class="patch-version">v1.0.9 — 5 skins nuevas de Memes</div>
+      <ul>
+        <li>Agregadas 5 skins nuevas en la categoría Memes: Quiero Queque, Davo, Caqueeeroo, El Lusio y Enzo.</li>
+        <li>Cada una cuesta 150 monedas.</li>
+        <li>La categoría Memes pasa de 5 a 10 skins.</li>
+        <li>Total de skins disponibles: 26.</li>
+      </ul>
+    </div>
+
     <div class="patch-entry">
       <div class="patch-version">v1.0.8 — Sistema de música</div>
       <ul>
@@ -930,7 +923,6 @@ function openCodeModal() {
   fb.textContent = '';
   fb.className = '';
   document.getElementById('codeModal').classList.add('open');
-  // pequeño delay para que el teclado abra bien en mobile
   setTimeout(() => input.focus(), 120);
 }
  
@@ -950,7 +942,6 @@ function submitCode() {
     return;
   }
  
-  // Aplicar recompensa
   totalCoins += reward;
   localStorage.setItem('chicheCoins', totalCoins);
   updateMenuCoinDisplay();
@@ -960,11 +951,9 @@ function submitCode() {
   input.value    = '';
 }
  
-// Cerrar modal al tocar el fondo
 document.getElementById('codeModal').addEventListener('click', function(e) {
   if (e.target === this) closeCodeModal();
 });
-// Enviar con Enter
 document.getElementById('codeInput').addEventListener('keydown', function(e) {
   if (e.key === 'Enter') { e.preventDefault(); submitCode(); }
 });
@@ -1040,13 +1029,11 @@ function cycleMusic() {
   playCurrentMusic();
 }
  
-// Sobreescribir startAmbient para usar el track guardado
 function startCurrentTrack() {
   stopAllMusic();
   playCurrentMusic();
 }
  
-// Inicializar label del botón
 updateMusicBtn();
  
 let ambientStarted = false;
@@ -1060,20 +1047,22 @@ document.addEventListener('click', () => {
 // ============================
 //  SKINS — datos
 // ============================
-const SKIN_COUNT = 21;
+const SKIN_COUNT = 26;
 const SKIN_NAMES = [
   'Pajarito','Albion','Sonic Realista','Tung Tung Tung Sahur','Skin 67',
   'Pajarito Gordito','Pintos El Alfa','luabecco','IvanaBanana','Polloniña',
   'Vauti','Admin','La Virgoneta','Marcos Vagabund','Chiche Pequeño',
   'Tristan','Pepo y Admin','Chiche Bomba','Emii','Admin x Mate Ivana',
-  'Pintos y Admin'
+  'Pintos y Admin',
+  'Quiero Queque','Davo','Caqueeeroo','El Lusio','Enzo'
 ];
 const SKIN_COSTS = [
   0,75,75,75,67,
   75,167,100,150,50,
   160,999,180,185,150,
   165,1250,500,170,999,
-  1999
+  1999,
+  150,150,150,150,150
 ];
 const SKIN_COLORS = [
   {body:'#FFD700',belly:'#FFF5CC',eye:'#111'},
@@ -1097,12 +1086,17 @@ const SKIN_COLORS = [
   {body:'#F9A8D4',belly:'#FCE7F3',eye:'#500724'},
   {body:'#6366F1',belly:'#E0E7FF',eye:'#1e1b4b'},
   {body:'#0EA5E9',belly:'#E0F2FE',eye:'#082f49'},
+  {body:'#D97706',belly:'#FEF3C7',eye:'#451A03'},
+  {body:'#06B6D4',belly:'#CFFAFE',eye:'#164E63'},
+  {body:'#84CC16',belly:'#ECFCCB',eye:'#365314'},
+  {body:'#A855F7',belly:'#F3E8FF',eye:'#581C87'},
+  {body:'#E11D48',belly:'#FFE4E6',eye:'#4C0519'},
 ];
  
 // Categorías: índices 0-based
 const SKIN_CATEGORIES = {
   personas: { label:'👤 Personas', indices:[6,7,8,10,11,13,14,15,16,17,18,19,20] },
-  memes:    { label:'😂 Memes',    indices:[1,2,3,4,12] },
+  memes:    { label:'😂 Memes',    indices:[1,2,3,4,12,21,22,23,24,25] },
   animales: { label:'🐦 Animales', indices:[0,5,9] },
 };
  
@@ -1185,7 +1179,6 @@ const gridCanvases = {};
 function refreshGridCanvas(idx) {
   const cv = document.getElementById(`gridCanvas_${idx}`);
   if (cv) drawSkinOnCanvas(cv, idx);
-  // Also refresh folder mini
   for (const cat of Object.keys(SKIN_CATEGORIES)) {
     const mc = document.getElementById(`folderMini_${cat}_${idx}`);
     if (mc) drawSkinOnCanvas(mc, idx);
@@ -1341,7 +1334,6 @@ let unlockedBgs     = JSON.parse(localStorage.getItem('chicheUnlockedBgs') || '[
 if (!unlockedBgs.includes(0)) unlockedBgs.push(0);
 function saveUnlockedBgs() { localStorage.setItem('chicheUnlockedBgs', JSON.stringify(unlockedBgs)); }
  
-// Construir puntos fondos
 const bgDotsEl = document.getElementById('bgDots');
 for (let i = 0; i < BG_COUNT; i++) {
   const d = document.createElement('div');
@@ -1360,7 +1352,6 @@ function drawBgPreview(idx) {
   const g = pctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0, cfg.top); g.addColorStop(1, cfg.bot);
   pctx.fillStyle = g; pctx.fillRect(0,0,W,H);
-  // Stars
   if (cfg.stars) {
     pctx.fillStyle = '#fff';
     for (let s=0; s<30; s++) {
@@ -1368,7 +1359,6 @@ function drawBgPreview(idx) {
       pctx.beginPath(); pctx.arc(sx,sy,0.8,0,Math.PI*2); pctx.fill();
     }
   }
-  // Bubbles
   if (cfg.bubbles) {
     pctx.strokeStyle='rgba(200,230,255,0.5)'; pctx.lineWidth=1;
     for (let b=0;b<8;b++) {
@@ -1376,13 +1366,11 @@ function drawBgPreview(idx) {
       pctx.beginPath(); pctx.arc(bx,by,br,0,Math.PI*2); pctx.stroke();
     }
   }
-  // Mini ground
   pctx.fillStyle = cfg.gt; pctx.fillRect(0,H*0.82,W,H*0.08);
   pctx.fillStyle = cfg.gb; pctx.fillRect(0,H*0.90,W,H*0.10);
  
   document.getElementById('bgPreviewName').textContent = BG_NAMES[idx];
  
-  // Badge & button
   const isOwned  = unlockedBgs.includes(idx);
   const isActive = idx === currentBgIndex;
   const cost     = BG_COSTS[idx];
@@ -1786,7 +1774,6 @@ function loop() {
   animId=requestAnimationFrame(loop);
 }
  
-// Init bg preview dots
 updateBgDots();
 </script>
 </body>

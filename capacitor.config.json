@@ -1,5 +1,5 @@
 {
   "appId": "com.tuname.chichebird",
   "appName": "Chiche Bird",
-  "webDir": "www"
+  "webDir": "."
 }
